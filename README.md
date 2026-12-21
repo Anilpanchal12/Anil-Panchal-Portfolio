@@ -1,24 +1,52 @@
-# Anil Panchal — Configurable Editorial 3D Portfolio
+<div align="center">
 
-A minimalist editorial, data-driven, and subtly 3D personal portfolio built for **Anil Panchal**, targeting **Data Scientist** and **Data Analyst** roles.
+# Anil Panchal — Editorial 3D Portfolio
 
-## Design System
+**A minimalist, data-driven, and subtly 3D personal portfolio built for Data Science & Data Analytics.**
 
-Default palette (configured centrally in `src/config/theme.js`):
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)](https://threejs.org/)
 
-| Role | Color | Hex |
-| --- | --- | --- |
-| Background | Paper white | `#F4F4F1` |
-| Primary text | Ink black | `#181818` |
-| Secondary text | Stone grey | `#62625E` |
-| Accent | Signal red | `#C8371D` |
+[View Repository](https://github.com/Anilpanchal12/Anil-Panchal-Portfolio) • [Report Bug](https://github.com/Anilpanchal12/Anil-Panchal-Portfolio/issues) • [Request Feature](https://github.com/Anilpanchal12/Anil-Panchal-Portfolio/issues)
 
-No color values are hardcoded inside UI components or 3D materials. Updating a single hex value in `src/config/theme.js` automatically recalculates CSS variables, derived hairline borders, hover states, button contrasts, and Three.js material colors across the entire site.
+</div>
 
-## Folder Structure
+---
+
+## ✨ Overview
+
+This portfolio is crafted specifically for **Anil Panchal**, targeting **Data Scientist** and **Data Analyst** roles. It blends an editorial, print-inspired aesthetic with subtle interactive 3D visuals powered by Three.js.
+
+### Key Features
+- **Single-Source Theme Engine:** Zero hardcoded colors inside UI components or 3D materials. Editing `src/config/theme.js` dynamically updates CSS variables, hairline borders, hover states, button contrasts, and Three.js shaders.
+- **Data-Driven Architecture:** Add or update projects, skills, certificates, education, and experience solely by editing files in `src/data/`—no component changes required.
+- **Graceful 3D & Accessibility:** Includes WebGL support detection (`useWebGLSupport`), reduced-motion preferences (`useReducedMotion`), and an error boundary (`SceneErrorBoundary`) around the 3D hero sculpture.
+- **Interactive UI:** Features smooth 3D tilt cards (`TiltCard`), an expandable project detail modal (`ProjectModal`), an experience timeline, and a configurable contact form.
+
+---
+
+## 🎨 Design System
+
+The default **Editorial** palette is defined centrally in `src/config/theme.js`:
+
+| Role | Name | Hex | Preview |
+| :--- | :--- | :--- | :--- |
+| **Background** | Paper White | `#F4F4F1` | ![#F4F4F1](https://via.placeholder.com/15/F4F4F1/000000?text=+) |
+| **Primary Text** | Ink Black | `#181818` | ![#181818](https://via.placeholder.com/15/181818/000000?text=+) |
+| **Secondary Text** | Stone Grey | `#62625E` | ![#62625E](https://via.placeholder.com/15/62625E/000000?text=+) |
+| **Accent** | Signal Red | `#C8371D` | ![#C8371D](https://via.placeholder.com/15/C8371D/000000?text=+) |
+
+> **Tip:** Switch `activePalette` in `src/config/theme.js` to `'slate'` or `'noir'`, or register your own custom palette.
+
+---
+
+## 📂 Project Structure
 
 ```text
 src/
+├── assets/                   # Static media assets
 ├── components/
 │   ├── three/
 │   │   ├── HeroSculptureCanvas.jsx
@@ -34,18 +62,10 @@ src/
 │   ├── SectionHeader.jsx
 │   ├── SkillsGrid.jsx
 │   └── TiltCard.jsx
-├── sections/
-│   ├── AboutSection.jsx
-│   ├── CertificatesSection.jsx
-│   ├── ContactSection.jsx
-│   ├── EducationSection.jsx
-│   ├── ExperienceSection.jsx
-│   ├── HeroSection.jsx
-│   ├── ProjectsSection.jsx
-│   └── SkillsSection.jsx
-├── pages/
-│   └── PortfolioPage.jsx
-├── data/
+├── config/
+│   ├── site.js               # Global site metadata
+│   └── theme.js              # Centralized color & theme palettes
+├── data/                     # Editable portfolio content
 │   ├── certificates.js
 │   ├── education.js
 │   ├── experience.js
@@ -54,42 +74,84 @@ src/
 │   ├── projects.js
 │   ├── skills.js
 │   └── socials.js
-├── config/
-│   ├── site.js
-│   └── theme.js
 ├── hooks/
 │   ├── useReducedMotion.js
 │   ├── useThemeColors.js
 │   └── useWebGLSupport.js
-├── assets/
+├── pages/
+│   └── PortfolioPage.jsx
+├── sections/                 # Page sections (Hero, About, Projects, etc.)
+│   ├── AboutSection.jsx
+│   ├── CertificatesSection.jsx
+│   ├── ContactSection.jsx
+│   ├── EducationSection.jsx
+│   ├── ExperienceSection.jsx
+│   ├── HeroSection.jsx
+│   ├── ProjectsSection.jsx
+│   └── SkillsSection.jsx
 ├── styles/
 │   └── global.css
 ├── App.jsx
 └── main.jsx
 ```
 
-## Quick Start
+---
 
-```bash
-npm install
-npm run dev      # Start local dev server
-npm run build    # Build production bundle in dist/
-npm run preview  # Preview production build
-```
+## 🚀 Getting Started
 
-Optional environment variables: copy `.env.example` to `.env` to configure `VITE_LINKEDIN_URL`, `VITE_GITHUB_URL`, project links, or `VITE_CONTACT_FORM_ENDPOINT`.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- `npm` or an equivalent package manager
 
-## How to Customize Content (No Component Edits Needed)
+### Installation & Local Development
 
-### Add or Edit Skills
-Open **`src/data/skills.js`** and add a new object inside `skills` (or a whole new category):
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Anilpanchal12/Anil-Panchal-Portfolio.git
+   cd Anil-Panchal-Portfolio
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables (optional)**
+   Copy `.env.example` to `.env` and populate your URLs/endpoints:
+   ```bash
+   cp .env.example .env
+   ```
+   Supported keys include:
+   - `VITE_LINKEDIN_URL`
+   - `VITE_GITHUB_URL`
+   - `VITE_CONTACT_FORM_ENDPOINT`
+
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Build & preview for production**
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+---
+
+## 🛠️ Customization Guide
+
+All portfolio content lives in `src/data/` so you can update your site without touching React components.
+
+### 1. Skills (`src/data/skills.js`)
+Add a new skill object inside an existing or new category:
 ```js
 { name: 'SQL', icon: 'database', proficiency: 'Core' }
 ```
-Supported icon keys: `'brain'`, `'database'`, `'code'`, `'barChart'`, `'layers'`, `'wrench'`, `'terminal'`.
+**Supported icon keys:** `'brain'`, `'database'`, `'code'`, `'barChart'`, `'layers'`, `'wrench'`, `'terminal'`.
 
-### Add or Edit Projects
-Open **`src/data/projects.js`** and append an entry:
+### 2. Projects (`src/data/projects.js`)
+Append a new entry to the projects array:
 ```js
 {
   id: 'my-new-project',
@@ -98,17 +160,17 @@ Open **`src/data/projects.js`** and append an entry:
   subtitle: 'BI & Analytics',
   category: 'Data Analytics',
   status: 'Completed',
-  description: 'Short clear summary of the project.',
-  highlights: ['Key implementation point.'],
+  description: 'Short, clear summary of the project.',
+  highlights: ['Key implementation point or business impact.'],
   technologies: ['Python', 'SQL', 'Power BI'],
-  image: '',        // Optional: '/images/sales.png'
-  githubUrl: '',    // Optional
-  demoUrl: '',      // Optional
+  image: '',       // Optional: '/images/sales.png'
+  githubUrl: '',   // Optional
+  demoUrl: '',     // Optional
 }
 ```
 
-### Add or Edit Certificates
-Open **`src/data/certificates.js`** and append:
+### 3. Certificates (`src/data/certificates.js`)
+Append a new certificate object:
 ```js
 {
   id: 'cert-id',
@@ -126,29 +188,35 @@ Open **`src/data/certificates.js`** and append:
 }
 ```
 
-### Change Colors / Theme
-Open **`src/config/theme.js`**:
-- Edit the hex codes inside `palettes.editorial.colors`, **or**
-- Change `activePalette` to `'slate'` or `'noir'`, **or**
-- Add your own custom palette entry to `palettes`.
+### 4. Other Data Files
+| File | Purpose |
+| :--- | :--- |
+| `src/data/profile.js` | Name, title, tagline, summary, career interests, avatar, resume path |
+| `src/data/experience.js` | Internships and roles displayed in the timeline |
+| `src/data/education.js` | Degrees, institutions, CGPA/score, and dates |
+| `src/data/socials.js` | Email, phone, LinkedIn, GitHub, and location |
+| `src/data/navigation.js` | Header and footer navigation items and ordering |
 
-Every section, border, button, hover state, modal, fallback SVG, and Three.js 3D material updates automatically.
+---
 
-## Other Editable Data Files
-- `src/data/profile.js` — Name, title, tagline, summary, career interests, optional portrait `avatar`, resume path.
-- `src/data/experience.js` — Internships and roles for the experience timeline.
-- `src/data/education.js` — Degrees, institutions, CGPA/score, dates.
-- `src/data/socials.js` — Email, phone, LinkedIn, GitHub, and location.
-- `src/data/navigation.js` — Header and footer menu items & ordering.
+## 🌐 Deployment
 
-## Deployment
+### Deploy on Vercel
+1. Push your code to GitHub and import the repository in **Vercel**.
+2. Framework Preset: **Vite**
+3. Build Command: `npm run build`
+4. Output Directory: `dist`
+5. Add any optional `.env` variables under **Project Settings → Environment Variables**.
 
-### Vercel
-1. Push to GitHub and import into Vercel.
-2. Preset: **Vite** | Build command: `npm run build` | Output directory: `dist`.
-3. Add optional `.env` variables in Project Settings.
+### Deploy on Netlify
+1. Connect the repository in **Netlify**.
+2. Build Command: `npm run build`
+3. Publish Directory: `dist`
+4. Add any optional `.env` variables under **Site configuration → Environment variables**.
 
-### Netlify
-1. Connect the repository in Netlify.
-2. Build command: `npm run build` | Publish directory: `dist`.
-3. Add optional `.env` variables in Site configuration.
+---
+
+## 👤 Author
+
+**Anil Panchal**
+- GitHub: [@Anilpanchal12](https://github.com/Anilpanchal12)
