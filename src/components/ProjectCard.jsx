@@ -10,9 +10,14 @@ function ProjectSchematic({ variant = 'default' }) {
   const colors = useThemeColors();
 
   return (
-    <div className="editorial-grid-lines relative flex h-52 w-full items-center justify-center overflow-hidden border-b border-line bg-surface">
+    <div className="editorial-grid-lines relative flex h-52 w-full items-center justify-center overflow-hidden border-b border-line bg-surface theme-surface">
       {variant === 'regression' ? (
-        <svg viewBox="0 0 360 170" className="h-full w-full p-5" fill="none" aria-hidden="true">
+        <svg
+          viewBox="0 0 360 170"
+          className="h-full w-full p-5 transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+          fill="none"
+          aria-hidden="true"
+        >
           <line x1="28" y1="142" x2="332" y2="142" stroke={colors.border} strokeWidth="1.2" />
           <line x1="28" y1="24" x2="28" y2="142" stroke={colors.border} strokeWidth="1.2" />
           {/* Scatter points */}
@@ -36,7 +41,12 @@ function ProjectSchematic({ variant = 'default' }) {
           />
         </svg>
       ) : variant === 'network' ? (
-        <svg viewBox="0 0 360 170" className="h-full w-full p-5" fill="none" aria-hidden="true">
+        <svg
+          viewBox="0 0 360 170"
+          className="h-full w-full p-5 transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+          fill="none"
+          aria-hidden="true"
+        >
           <g stroke={colors.border} strokeWidth="1.2">
             <line x1="78" y1="118" x2="178" y2="52" />
             <line x1="178" y1="52" x2="282" y2="86" />

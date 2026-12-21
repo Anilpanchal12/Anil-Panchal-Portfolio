@@ -1,84 +1,78 @@
 /**
- * Centralized Theme Configuration
+ * Centralized Theme Configuration — Light (default) & Dark Palettes
  * ---------------------------------------------------------------------------
- * Change any hex value below (or switch `activePalette`) to re-theme the
- * entire website — HTML, Tailwind classes, CSS borders/surfaces/hover states,
- * and Three.js 3D materials — without touching a single component file.
+ * Change any hex value below to update the entire site — HTML, CSS variables,
+ * Tailwind utilities, SVG diagrams, and all Three.js 3D materials/lighting.
  */
+
+export const THEME_STORAGE_KEY = 'portfolio-theme';
 
 export const palettes = {
-  // Default: Minimalist Editorial
-  editorial: {
-    name: 'Editorial Paper',
+  // Default: Paper White Editorial
+  light: {
+    id: 'light',
+    name: 'Paper White',
+    isDark: false,
     colors: {
-      background: '#F4F4F1', // Paper white
-      text: '#181818',       // Ink black
-      secondary: '#62625E',  // Stone grey
-      accent: '#C8371D',     // Signal red
+      background: '#F4F4F1',      // Paper white
+      surface: '#EAEAE6',         // Subtle tinted surface
+      surfaceElevated: '#FAFAF8', // Crisp card paper
+      text: '#181818',            // Ink black
+      secondary: '#62625E',       // Stone grey
+      accent: '#C8371D',          // Signal red
+      border: '#D5D5D0',          // Hairline rule
+      borderStrong: '#B4B4AD',    // Emphasized rule
+      laptopBody: '#CECFD3',      // Aluminum chassis (Light theme)
+      laptopKeyboard: '#181818',  // Anodized deck & keyboard
     },
   },
-  // Alternate ready-to-use palettes (switch `activePalette` below to preview)
-  slate: {
-    name: 'Editorial Slate',
+  // Complementary Dark Editorial Palette
+  dark: {
+    id: 'dark',
+    name: 'Ink Dark',
+    isDark: true,
     colors: {
-      background: '#F2F4F7',
-      text: '#111827',
-      secondary: '#525B6B',
-      accent: '#1D4ED8',
-    },
-  },
-  noir: {
-    name: 'Editorial Noir',
-    colors: {
-      background: '#111110',
-      text: '#F4F4F1',
-      secondary: '#A1A19A',
-      accent: '#E04F33',
+      background: '#121212',      // Deep charcoal paper
+      surface: '#1E1E1E',         // Card / elevated surface
+      surfaceElevated: '#1E1E1E', // Card surface
+      text: '#F4F4F1',            // Warm paper white
+      secondary: '#B5B5AF',       // Soft stone grey
+      accent: '#F05A40',          // Luminous signal coral-red
+      border: '#343434',          // Crisp dark hairline
+      borderStrong: '#4D4D49',    // Emphasized dark rule
+      laptopBody: '#AEB2B8',      // Brushed aluminum chassis (Dark theme)
+      laptopKeyboard: '#181818',  // Anodized deck & keyboard
     },
   },
 };
 
-// Change this key to switch palettes globally
-export const activePalette = 'editorial';
+// Backwards-compatible default export
+export const activePalette = 'light';
+export const theme = palettes[activePalette];
 
-// Direct mutable export matching the requested schema
-export const theme = {
-  id: activePalette,
-  name: palettes[activePalette].name,
-  colors: {
-    ...palettes[activePalette].colors,
-  },
-};
-
-/**
- * Helper to convert a hex color into an "R G B" triplet for Tailwind opacity
- * support (e.g., `rgb(var(--color-ink-rgb) / 0.12)`).
- */
 function hexToRgbTriplet(hex) {
   const clean = hex.replace('#', '').trim();
-  const full = clean.length === 3
-    ? clean
-        .split('')
-        .map((ch) => ch + ch)
-        .join('')
-    : clean;
+  const full =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((ch) => ch + ch)
+          .join('')
+      : clean;
   const num = parseInt(full, 16);
-  const r = (num >> 16) & 255;
-  const g = (num >> 8) & 255;
-  const b = num & 255;
-  return `${r} ${g} ${b}`;
+  return `${(num >> 16) & 255} ${(num >> 8) & 255} ${num & 255}`;
 }
 
-/**
- * Lightly mix two hex colors (amount: 0 = colorA, 1 = colorB) for Three.js /
- * canvas consumers that require a concrete hex string.
- */
 export function mixHex(hexA, hexB, amount = 0.5) {
   const parse = (h) => {
     const clean = h.replace('#', '').trim();
-    const full = clean.length === 3
-      ? clean.split('').map((c) => c + c).join('')
-      : clean;
+    const full =
+      clean.length === 3
+        ? clean
+            .split('')
+            .map((c) => c + c)
+            .join('')
+        : clean;
     const n = parseInt(full, 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   };
@@ -90,39 +84,53 @@ export function mixHex(hexA, hexB, amount = 0.5) {
     .join('')}`;
 }
 
+export function resolvePalette(mode = 'light') {
+  return palettes[mode] || palettes.light;
+}
+
 /**
- * Apply a theme object to document.documentElement as CSS custom properties.
- * Derived tokens (surface, border, subtle tint, hover states) update
- * automatically from the 4 base colors.
+ * Apply the chosen theme mode ('light' | 'dark') or palette object to <html>.
  */
-export function applyTheme(nextTheme = theme) {
-  if (typeof document === 'undefined') return nextTheme;
+export function applyTheme(modeOrPalette = 'light') {
+  if (typeof document === 'undefined') return resolvePalette('light');
+  const palette =
+    typeof modeOrPalette === 'string'
+      ? resolvePalette(modeOrPalette)
+      : modeOrPalette?.colors
+        ? modeOrPalette
+        : resolvePalette('light');
+
   const root = document.documentElement;
-  const { background, text, secondary, accent } = nextTheme.colors;
+  const { background, text, secondary, accent } = palette.colors;
+  const isDark = Boolean(palette.isDark);
+
+  const surface = palette.colors.surface || mixHex(background, text, isDark ? 0.06 : 0.032);
+  const surfaceElevated =
+    palette.colors.surfaceElevated || (isDark ? surface : mixHex(background, '#FFFFFF', 0.58));
+  const border = palette.colors.border || mixHex(background, text, 0.16);
+  const borderStrong = palette.colors.borderStrong || mixHex(background, text, 0.28);
+  const accentHover = isDark ? mixHex(accent, '#FFFFFF', 0.12) : mixHex(accent, text, 0.16);
+  const accentSoft = mixHex(background, accent, isDark ? 0.18 : 0.09);
+
+  const [ar, ag, ab] = hexToRgbTriplet(accent).split(' ').map(Number);
+  const luminance = (0.299 * ar + 0.587 * ag + 0.114 * ab) / 255;
+  const accentContrast = luminance > 0.62 ? '#121212' : '#FAF9F6';
+
+  root.setAttribute('data-theme', palette.id || (isDark ? 'dark' : 'light'));
+  root.classList.toggle('dark', isDark);
+  root.style.colorScheme = isDark ? 'dark' : 'light';
+  // Clear any inline backgroundColor written by the pre-paint anti-flash script
+  root.style.backgroundColor = '';
 
   root.style.setProperty('--color-bg', background);
   root.style.setProperty('--color-text', text);
   root.style.setProperty('--color-secondary', secondary);
   root.style.setProperty('--color-accent', accent);
 
-  // RGB triplets enable Tailwind alpha modifiers (e.g., bg-ink/5, border-ink/15)
   root.style.setProperty('--color-bg-rgb', hexToRgbTriplet(background));
   root.style.setProperty('--color-text-rgb', hexToRgbTriplet(text));
   root.style.setProperty('--color-secondary-rgb', hexToRgbTriplet(secondary));
   root.style.setProperty('--color-accent-rgb', hexToRgbTriplet(accent));
-
-  // Derived editorial tokens computed purely from the 4 base colors
-  const surface = mixHex(background, text, 0.032);
-  const surfaceElevated = mixHex(background, '#FFFFFF', 0.58);
-  const border = mixHex(background, text, 0.14);
-  const borderStrong = mixHex(background, text, 0.28);
-  const accentHover = mixHex(accent, text, 0.16);
-  const accentSoft = mixHex(background, accent, 0.09);
-
-  // Detect luminance to pick readable text color on top of accent fills
-  const [ar, ag, ab] = hexToRgbTriplet(accent).split(' ').map(Number);
-  const luminance = (0.299 * ar + 0.587 * ag + 0.114 * ab) / 255;
-  const accentContrast = luminance > 0.62 ? text : '#FAF9F6';
 
   root.style.setProperty('--color-surface', surface);
   root.style.setProperty('--color-surface-elevated', surfaceElevated);
@@ -132,33 +140,32 @@ export function applyTheme(nextTheme = theme) {
   root.style.setProperty('--color-accent-soft', accentSoft);
   root.style.setProperty('--color-accent-contrast', accentContrast);
 
-  // Update browser UI theme color meta tag
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', background);
 
-  return nextTheme;
+  return palette;
 }
 
-/**
- * Retrieve resolved hex colors for WebGL/Three.js scenes so 3D graphics stay
- * synchronized with CSS variables at runtime.
- */
-export function getActiveColors() {
+export function getActiveColors(mode) {
+  const palette = mode ? resolvePalette(mode) : resolvePalette('light');
   if (typeof window === 'undefined') {
     return {
-      ...theme.colors,
-      border: mixHex(theme.colors.background, theme.colors.text, 0.18),
-      surface: mixHex(theme.colors.background, theme.colors.text, 0.05),
+      ...palette.colors,
+      isDark: palette.isDark,
     };
   }
   const styles = getComputedStyle(document.documentElement);
   const read = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
   return {
-    background: read('--color-bg', theme.colors.background),
-    text: read('--color-text', theme.colors.text),
-    secondary: read('--color-secondary', theme.colors.secondary),
-    accent: read('--color-accent', theme.colors.accent),
-    border: read('--color-border-strong', mixHex(theme.colors.background, theme.colors.text, 0.25)),
-    surface: read('--color-surface-elevated', theme.colors.background),
+    isDark: document.documentElement.getAttribute('data-theme') === 'dark',
+    background: read('--color-bg', palette.colors.background),
+    surface: read('--color-surface', palette.colors.surface),
+    surfaceElevated: read('--color-surface-elevated', palette.colors.surfaceElevated),
+    text: read('--color-text', palette.colors.text),
+    secondary: read('--color-secondary', palette.colors.secondary),
+    accent: read('--color-accent', palette.colors.accent),
+    border: read('--color-border-strong', palette.colors.borderStrong),
+    laptopBody: palette.colors.laptopBody,
+    laptopKeyboard: palette.colors.laptopKeyboard,
   };
 }

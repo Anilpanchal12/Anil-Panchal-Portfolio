@@ -1,20 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { navigation } from '../data/navigation';
 import { profile } from '../data/profile';
 import { siteConfig } from '../config/site';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = navigation.filter((item) => item.showInNav !== false);
+  const navItems = useMemo(
+    () => navigation.filter((item) => item.showInNav !== false),
+    []
+  );
   const resumeHref = siteConfig.resumeUrl || profile.resumeUrl;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+      if (window.scrollY < 160) setActiveId('');
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -105,8 +112,9 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right Resume CTA */}
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* Right Controls: Theme Toggle + Resume CTA */}
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <ThemeToggle />
           {resumeHref && (
             <a
               href={resumeHref}
@@ -119,17 +127,20 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Mobile menu trigger */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-10 w-10 items-center justify-center border border-line-strong text-ink transition hover:border-ink lg:hidden"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="flex h-9 w-9 items-center justify-center border border-line-strong bg-surface-elevated text-ink transition hover:border-ink"
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Drawer */}

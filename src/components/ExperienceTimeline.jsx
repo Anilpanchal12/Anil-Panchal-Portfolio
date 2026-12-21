@@ -1,10 +1,44 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Reusable editorial timeline driven by src/data/experience.js.
+ * Reusable editorial timeline driven by src/data/experience.js
+ * with GSAP ScrollTrigger animated vertical progress rail.
  */
 export default function ExperienceTimeline({ items = [] }) {
+  const containerRef = useRef(null);
+  const railFillRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion || !containerRef.current || !railFillRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        railFillRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 78%',
+            end: 'bottom 70%',
+            scrub: 0.35,
+          },
+        }
+      );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion, items.length]);
+
   if (items.length === 0) {
     return (
       <p className="border border-dashed border-line-strong p-6 text-sm text-stone">
@@ -14,24 +48,31 @@ export default function ExperienceTimeline({ items = [] }) {
   }
 
   return (
-    <div className="relative space-y-6">
+    <div ref={containerRef} className="relative space-y-6">
+      {/* Base timeline rail */}
       <div
         aria-hidden="true"
-        className="absolute bottom-3 left-5 top-3 hidden w-px bg-line-strong md:block"
+        className="absolute bottom-3 left-5 top-3 hidden w-px bg-line md:block"
+      />
+      {/* Animated ScrollTrigger accent fill rail */}
+      <div
+        ref={railFillRef}
+        aria-hidden="true"
+        className="absolute bottom-3 left-[19.5px] top-3 hidden w-[2px] origin-top bg-signal md:block"
       />
 
       {items.map((item, idx) => (
         <motion.article
           key={item.id || `${item.role}-${idx}`}
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: idx * 0.06 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="relative md:pl-14"
         >
           <span
             aria-hidden="true"
-            className="absolute left-0 top-7 hidden h-10 w-10 items-center justify-center border border-ink bg-paper text-signal md:flex"
+            className="absolute left-0 top-7 hidden h-10 w-10 items-center justify-center border border-ink bg-paper text-signal transition-colors duration-200 theme-surface md:flex"
           >
             <Briefcase className="h-4 w-4" />
           </span>

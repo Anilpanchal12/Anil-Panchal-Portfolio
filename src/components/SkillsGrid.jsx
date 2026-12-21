@@ -68,7 +68,7 @@ export default function SkillsGrid({ categories = [] }) {
             </div>
 
             <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {(category.skills || []).map((skill) => {
+              {(category.skills || []).map((skill, sIdx) => {
                 const name = typeof skill === 'string' ? skill : skill.name;
                 const SkillIcon =
                   typeof skill === 'object' && skill.icon
@@ -78,12 +78,16 @@ export default function SkillsGrid({ categories = [] }) {
                   typeof skill === 'object' ? skill.proficiency : '';
 
                 return (
-                  <li
+                  <motion.li
                     key={name}
-                    className="flex items-center justify-between gap-3 border border-line bg-paper px-3.5 py-2.5 transition hover:border-ink"
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.32, delay: sIdx * 0.03 }}
+                    className="group/skill flex items-center justify-between gap-3 border border-line bg-paper px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink"
                   >
                     <span className="flex min-w-0 items-center gap-2.5 text-sm font-medium text-ink">
-                      <SkillIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                      <SkillIcon className="h-3.5 w-3.5 shrink-0 text-signal transition-transform duration-200 group-hover/skill:scale-110" />
                       <span className="truncate">{name}</span>
                     </span>
                     {proficiency && (
@@ -91,7 +95,7 @@ export default function SkillsGrid({ categories = [] }) {
                         {proficiency}
                       </span>
                     )}
-                  </li>
+                  </motion.li>
                 );
               })}
             </ul>

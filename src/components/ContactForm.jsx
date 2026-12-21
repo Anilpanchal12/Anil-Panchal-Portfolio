@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AlertCircle, CheckCircle2, Send } from 'lucide-react';
 import { contactInfo } from '../data/socials';
 import { siteConfig } from '../config/site';
+import MagneticButton from './MagneticButton';
 
 const initialValues = { name: '', email: '', subject: '', message: '' };
 
@@ -212,14 +213,14 @@ export default function ContactForm() {
         </div>
       )}
 
-      <button
+      <MagneticButton
         type="submit"
         disabled={status.type === 'submitting'}
         className="editorial-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-editorial px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-wider disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         <Send className="h-3.5 w-3.5" />
         {status.type === 'submitting' ? 'Sending...' : 'Send Message'}
-      </button>
+      </MagneticButton>
     </form>
   );
 }

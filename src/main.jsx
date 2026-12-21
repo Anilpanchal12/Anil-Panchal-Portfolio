@@ -1,17 +1,25 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
-import { applyTheme, theme } from './config/theme';
+import { ThemeProvider } from './context/ThemeContext';
+import { THEME_STORAGE_KEY, applyTheme } from './config/theme';
 import App from './App';
 import './styles/global.css';
 
-// Inject centralized theme colors as CSS custom properties before first render
-applyTheme(theme);
+// Synchronously apply persisted or default light theme before first paint
+try {
+  const initialMode = window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  applyTheme(initialMode);
+} catch {
+  applyTheme('light');
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <App />
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <App />
+      </MotionConfig>
+    </ThemeProvider>
   </StrictMode>
 );

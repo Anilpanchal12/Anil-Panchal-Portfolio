@@ -2,8 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fallback defaults before JS hydrates applyTheme() — kept synced with src/config/theme.js */
-:root {
+/* Light theme defaults (Paper White) */
+:root,
+:root[data-theme='light'] {
   --color-bg: #F4F4F1;
   --color-text: #181818;
   --color-secondary: #62625E;
@@ -12,12 +13,31 @@
   --color-text-rgb: 24 24 24;
   --color-secondary-rgb: 98 98 94;
   --color-accent-rgb: 200 55 29;
-  --color-surface: #ECECE9;
+  --color-surface: #EAEAE6;
   --color-surface-elevated: #FAFAF8;
   --color-border: #D5D5D0;
-  --color-border-strong: #B6B6B0;
-  --color-accent-hover: #AC2F1C;
-  --color-accent-soft: #F0E3DD;
+  --color-border-strong: #B4B4AD;
+  --color-accent-hover: #AC321C;
+  --color-accent-soft: #F0E1DC;
+  --color-accent-contrast: #FAF9F6;
+}
+
+/* Dark theme overrides (Ink Dark) */
+:root[data-theme='dark'] {
+  --color-bg: #121212;
+  --color-text: #F4F4F1;
+  --color-secondary: #B5B5AF;
+  --color-accent: #F05A40;
+  --color-bg-rgb: 18 18 18;
+  --color-text-rgb: 244 244 241;
+  --color-secondary-rgb: 181 181 175;
+  --color-accent-rgb: 240 90 64;
+  --color-surface: #1E1E1E;
+  --color-surface-elevated: #1E1E1E;
+  --color-border: #343434;
+  --color-border-strong: #4D4D49;
+  --color-accent-hover: #F3735C;
+  --color-accent-soft: #3A201B;
   --color-accent-contrast: #FAF9F6;
 }
 
@@ -34,6 +54,7 @@
     color: var(--color-text);
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 280ms ease, color 280ms ease;
   }
 
   ::selection {
@@ -55,7 +76,11 @@
   }
 }
 
-/* Subtle architectural editorial rules */
+/* Smooth theme transition on major surface elements without disrupting animations */
+.theme-surface {
+  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease;
+}
+
 @layer components {
   .editorial-container {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
@@ -64,12 +89,16 @@
   .editorial-section {
     @apply relative py-20 md:py-28;
     border-top: 1px solid var(--color-border);
+    transition: border-color 260ms ease;
   }
 
   .editorial-card {
     background-color: var(--color-surface-elevated);
     border: 1px solid var(--color-border);
-    transition: border-color 220ms ease, transform 240ms ease, background-color 220ms ease;
+    transition:
+      border-color 240ms ease,
+      background-color 260ms ease,
+      color 260ms ease;
   }
 
   .editorial-card:hover {
@@ -104,17 +133,17 @@
     border: 1px solid var(--color-border);
     background-color: var(--color-bg);
     color: var(--color-secondary);
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   }
 
   .editorial-grid-lines {
     background-image:
-      linear-gradient(to right, rgb(var(--color-text-rgb) / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--color-text-rgb) / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--color-text-rgb) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--color-text-rgb) / 0.05) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 }
 
-/* Editorial scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -131,7 +160,6 @@
   background: var(--color-accent);
 }
 
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

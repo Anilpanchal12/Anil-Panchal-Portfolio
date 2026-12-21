@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
@@ -11,8 +11,12 @@ export default function HeroSculptureCanvas() {
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
   const themeColors = useThemeColors();
+  const [contextLost, setContextLost] = useState(false);
+  const cleanupRef = useRef(null);
 
-  if (!webglSupported) {
+  useEffect(() => () => cleanupRef.current?.(), []);
+
+  if (!webglSupported || contextLost) {
     return <EditorialFallbackVisual />;
   }
 
@@ -31,9 +35,18 @@ export default function HeroSculptureCanvas() {
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             frameloop={reducedMotion ? 'demand' : 'always'}
             onCreated={({ gl }) => {
-              gl.domElement.addEventListener('webglcontextlost', (e) => {
+              cleanupRef.current?.();
+              const onLost = (e) => {
                 e.preventDefault();
-              });
+                setContextLost(true);
+              };
+              const onRestored = () => setContextLost(false);
+              gl.domElement.addEventListener('webglcontextlost', onLost);
+              gl.domElement.addEventListener('webglcontextrestored', onRestored);
+              cleanupRef.current = () => {
+                gl.domElement.removeEventListener('webglcontextlost', onLost);
+                gl.domElement.removeEventListener('webglcontextrestored', onRestored);
+              };
             }}
           >
             <HeroSculptureScene themeColors={themeColors} reducedMotion={reducedMotion} />

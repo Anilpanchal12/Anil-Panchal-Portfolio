@@ -1,0 +1,63 @@
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useWebGLSupport } from '../../hooks/useWebGLSupport';
+import { useThemeColors } from '../../hooks/useThemeColors';
+import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
+
+// Replaces the former Geometric Crystal with the adapted 3D Laptop scene
+const LaptopScene = lazy(() => import('./LaptopScene'));
+
+export default function GlassCrystalCanvas({ className = 'h-64' }) {
+  const reducedMotion = useReducedMotion();
+  const webglSupported = useWebGLSupport();
+  const themeColors = useThemeColors();
+  const [contextLost, setContextLost] = useState(false);
+  const cleanupRef = useRef(null);
+
+  useEffect(() => () => cleanupRef.current?.(), []);
+
+  if (!webglSupported || contextLost) {
+    return (
+      <div className={`w-full ${className}`}>
+        <EditorialFallbackVisual variant="laptop" />
+      </div>
+    );
+  }
+
+  return (
+    <SceneErrorBoundary variant="laptop" fallback={<EditorialFallbackVisual variant="laptop" />}>
+      <div
+        className={`relative w-full min-w-0 max-w-full cursor-grab overflow-hidden active:cursor-grabbing ${className}`}
+        role="img"
+        aria-label="Interactive 3D laptop displaying a data analysis workspace"
+      >
+        <Suspense fallback={<EditorialFallbackVisual variant="laptop" />}>
+          <Canvas
+            style={{ width: '100%', height: '100%', display: 'block' }}
+            dpr={[1, 1.5]}
+            camera={{ position: [0, 0.35, 5.2], fov: 38 }}
+            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+            frameloop={reducedMotion ? 'demand' : 'always'}
+            onCreated={({ gl }) => {
+              cleanupRef.current?.();
+              const onLost = (e) => {
+                e.preventDefault();
+                setContextLost(true);
+              };
+              const onRestored = () => setContextLost(false);
+              gl.domElement.addEventListener('webglcontextlost', onLost);
+              gl.domElement.addEventListener('webglcontextrestored', onRestored);
+              cleanupRef.current = () => {
+                gl.domElement.removeEventListener('webglcontextlost', onLost);
+                gl.domElement.removeEventListener('webglcontextrestored', onRestored);
+              };
+            }}
+          >
+            <LaptopScene themeColors={themeColors} reducedMotion={reducedMotion} />
+          </Canvas>
+        </Suspense>
+      </div>
+    </SceneErrorBoundary>
+  );
+}
