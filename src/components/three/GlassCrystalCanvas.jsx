@@ -9,7 +9,7 @@ import ThreeSkeleton from '../ThreeSkeleton';
 // Replaces the former Geometric Crystal with the adapted 3D Laptop scene
 const LaptopScene = lazy(() => import('./LaptopScene'));
 
-const DEFAULT_CAMERA = { position: [0, 0.35, 5.2], fov: 38 };
+const DEFAULT_CAMERA = { position: [0, 2.3, 7.09], fov: 36 };
 
 export default function GlassCrystalCanvas({
   className = 'h-64',
