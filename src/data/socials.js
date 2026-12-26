@@ -7,7 +7,7 @@
 const env = import.meta.env || {};
 
 export const contactInfo = {
-  email: 'anilpanchal012@gmail.com',
+  email: 'anilpanchall012@gmail.com',
   phoneDisplay: '99787 15982',
   phoneHref: '+919978715982',
   location: 'Mehsana, Gujarat, India',
@@ -17,8 +17,8 @@ export const socials = [
   {
     id: 'email',
     label: 'Email',
-    handle: 'anilpanchal012@gmail.com',
-    url: 'mailto:anilpanchal012@gmail.com',
+    handle: 'anilpanchall012@gmail.com',
+    url: 'mailto:anilpanchall012@gmail.com',
     icon: 'mail',
     external: false,
   },
