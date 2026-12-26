@@ -8,6 +8,13 @@ import { mixHex } from '../../config/theme';
 const MODEL_PATH = '/models/mac-noUv.glb';
 const KEYBOARD_OVERLAY_PATH = '/textures/keyboard-overlay.png';
 const SCREEN_SIZE = [29.4, 20];
+const CAMERA_ELEVATION_RAD = (18 * Math.PI) / 180;
+const REST_ROT_X = 0.14;
+const REST_ROT_Y = -0.28;
+const REST_POS_Y = -0.52;
+// Centers the open laptop's exact bounding box (derived from mac-noUv.glb nodes)
+// squarely at world origin (0, 0, 0) so orbits, lid openings, and tilt stay framed.
+const FRAMING_OFFSET = [0.16, -0.06, -0.56];
 
 // Preload local model cleanly for smoother reveal
 useGLTF.preload(MODEL_PATH);
@@ -341,8 +348,8 @@ function LaptopModel({ themeColors, reducedMotion }) {
     if (!mac || !lid) return undefined;
 
     if (reducedMotion) {
-      mac.rotation.set(0.14, -0.32, 0);
-      mac.position.set(0, -0.52, 0);
+      mac.rotation.set(REST_ROT_X, REST_ROT_Y, 0);
+      mac.position.set(0, REST_POS_Y, 0);
       lid.rotation.set(-0.18 * Math.PI, 0, 0);
       materials.screenMat.opacity = 0.98;
       if (screenGlowRef.current) screenGlowRef.current.intensity = isDarkRef.current ? 0.95 : 0.35;
@@ -362,14 +369,14 @@ function LaptopModel({ themeColors, reducedMotion }) {
         },
       });
 
-      // Entrance tilt & lift (adapted from reference laptopAppearTl)
+      // Entrance tilt & gentle in-frame lift (stays fully inside viewport)
       master.fromTo(
         mac.rotation,
-        { x: 0.42 * Math.PI, y: 0.16 * Math.PI },
-        { x: 0.14, y: -0.32, duration: 1.45 },
+        { x: 0.34, y: 0.08 },
+        { x: REST_ROT_X, y: REST_ROT_Y, duration: 1.35 },
         0
       );
-      master.fromTo(mac.position, { y: -2.4 }, { y: -0.52, duration: 1.1 }, 0);
+      master.fromTo(mac.position, { y: REST_POS_Y - 0.24 }, { y: REST_POS_Y, duration: 1.05 }, 0);
 
       // Lid opening (adapted from reference laptopOpeningTl)
       master.fromTo(
@@ -416,15 +423,16 @@ function LaptopModel({ themeColors, reducedMotion }) {
 
     if (!hasEnteredRef.current) return;
 
-    const floatY = -0.52 + Math.sin((floatTimeRef.current - 1.5) * 1.15) * 0.085;
+    const floatY = REST_POS_Y + Math.sin((floatTimeRef.current - 1.5) * 1.15) * 0.055;
     macGroupRef.current.position.y = THREE.MathUtils.lerp(
       macGroupRef.current.position.y,
       floatY,
       dt * 2.4
     );
 
-    const targetRotY = -0.32 + state.pointer.x * 0.18;
-    const targetRotX = 0.14 - state.pointer.y * 0.09;
+    // Restrained mouse-responsive tilt keeps every edge inside the camera frame
+    const targetRotY = REST_ROT_Y + state.pointer.x * 0.12;
+    const targetRotX = REST_ROT_X - state.pointer.y * 0.06;
     macGroupRef.current.rotation.y = THREE.MathUtils.lerp(
       macGroupRef.current.rotation.y,
       targetRotY,
@@ -441,7 +449,8 @@ function LaptopModel({ themeColors, reducedMotion }) {
   const kbArgs = useMemo(() => [27.7, 11.6], []);
 
   return (
-    <group ref={macGroupRef} scale={0.095} position={[0, -0.52, 0]}>
+    <group position={FRAMING_OFFSET}>
+      <group ref={macGroupRef} scale={0.095} position={[0, REST_POS_Y, 0]}>
       {/* Lid assembly */}
       <group ref={lidGroupRef}>
         {topClone && <primitive object={topClone} />}
@@ -487,12 +496,46 @@ function LaptopModel({ themeColors, reducedMotion }) {
           <planeGeometry args={kbArgs} />
         </mesh>
       </group>
+      </group>
     </group>
   );
 }
 
+/**
+ * Dynamically frames the camera distance from the container's live aspect ratio
+ * so the complete laptop (screen, bezel, hinge, keyboard, trackpad, base, and edges)
+ * remains comfortably inside the viewport on mobile, tablet, laptop, and desktop.
+ */
+function ResponsiveCameraRig({ controlsRef }) {
+  const { camera, size, invalidate } = useThree();
+
+  useEffect(() => {
+    const aspect = Math.max(0.55, size.width / Math.max(size.height, 1));
+    const dist = Math.max(7.45, 7.65 / aspect);
+
+    camera.fov = 36;
+    camera.position.set(
+      0,
+      Math.sin(CAMERA_ELEVATION_RAD) * dist,
+      Math.cos(CAMERA_ELEVATION_RAD) * dist
+    );
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+
+    if (controlsRef.current) {
+      controlsRef.current.target.set(0, 0, 0);
+      controlsRef.current.update();
+    }
+
+    invalidate();
+  }, [camera, size.width, size.height, controlsRef, invalidate]);
+
+  return null;
+}
+
 export default function LaptopScene({ themeColors, reducedMotion = false }) {
   const isDark = Boolean(themeColors.isDark);
+  const controlsRef = useRef(null);
 
   return (
     <>
@@ -535,16 +578,20 @@ export default function LaptopScene({ themeColors, reducedMotion = false }) {
         />
       </Environment>
 
+      <ResponsiveCameraRig controlsRef={controlsRef} />
+
       <LaptopModel themeColors={themeColors} reducedMotion={reducedMotion} />
 
       <OrbitControls
+        ref={controlsRef}
+        target={[0, 0, 0]}
         enableZoom={false}
         enablePan={false}
         enableDamping
         dampingFactor={0.055}
         rotateSpeed={0.45}
-        minPolarAngle={Math.PI * 0.22}
-        maxPolarAngle={Math.PI * 0.62}
+        minPolarAngle={Math.PI * 0.2}
+        maxPolarAngle={Math.PI * 0.56}
       />
     </>
   );

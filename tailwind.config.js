@@ -26,9 +26,9 @@ export default {
         'danger-soft': 'var(--color-error-soft)',
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'DM Sans', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'DM Sans', 'system-ui', 'sans-serif'],
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"Fira Code"', 'ui-monospace', 'monospace'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
         studio: '0 10px 30px -18px rgb(var(--color-text-rgb) / 0.14)',

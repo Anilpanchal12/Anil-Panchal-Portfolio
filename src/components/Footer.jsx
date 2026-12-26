@@ -37,7 +37,7 @@ export default function Footer() {
           <path
             d="M0,70 C300,24 620,114 960,62 C1180,28 1320,52 1440,76 L1440,120 L0,120 Z"
             fill="var(--color-accent-2)"
-            fillOpacity="0.14"
+            fillOpacity="0.13"
           />
           <path
             d="M0,84 C320,42 740,122 1080,74 C1260,48 1370,66 1440,80 L1440,120 L0,120 Z"

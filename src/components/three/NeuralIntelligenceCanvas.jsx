@@ -6,9 +6,14 @@ import { useThemeColors } from '../../hooks/useThemeColors';
 import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
 import ThreeSkeleton from '../ThreeSkeleton';
 
-const DataCubeScene = lazy(() => import('./DataCubeScene'));
+const NeuralIntelligenceScene = lazy(() => import('./NeuralIntelligenceScene'));
 
-export default function DataCubeCanvas({ className = 'h-72' }) {
+const DEFAULT_CAMERA = { position: [0, 0.55, 6.92], fov: 38 };
+
+export default function NeuralIntelligenceCanvas({
+  className = 'h-64',
+  camera = DEFAULT_CAMERA,
+}) {
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
   const themeColors = useThemeColors();
@@ -20,26 +25,30 @@ export default function DataCubeCanvas({ className = 'h-72' }) {
   if (!webglSupported || contextLost) {
     return (
       <div className={`w-full ${className}`}>
-        <EditorialFallbackVisual variant="cube" />
+        <EditorialFallbackVisual variant="neural" />
       </div>
     );
   }
 
   return (
-    <SceneErrorBoundary variant="cube" fallback={<EditorialFallbackVisual variant="cube" />}>
+    <SceneErrorBoundary
+      variant="neural"
+      fallback={<EditorialFallbackVisual variant="neural" />}
+    >
       <div
         className={`relative w-full min-w-0 max-w-full cursor-grab overflow-hidden active:cursor-grabbing ${className}`}
         role="img"
-        aria-label="Interactive 3D data cube matrix"
+        aria-label="Interactive 3D neural intelligence sculpture with layered core and data pathways"
       >
-        <Suspense fallback={<ThreeSkeleton label="Loading data cube" variant="cube" />}>
+        <Suspense fallback={<ThreeSkeleton label="Loading neural sculpture" variant="neural" />}>
           <Canvas
             style={{ width: '100%', height: '100%', display: 'block' }}
             dpr={[1, 1.5]}
-            camera={{ position: [0, 0.3, 5.4], fov: 40 }}
+            camera={camera}
             gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
             frameloop={reducedMotion ? 'demand' : 'always'}
             onCreated={({ gl }) => {
+              gl.setClearColor(0x000000, 0);
               cleanupRef.current?.();
               const onLost = (e) => {
                 e.preventDefault();
@@ -54,7 +63,7 @@ export default function DataCubeCanvas({ className = 'h-72' }) {
               };
             }}
           >
-            <DataCubeScene themeColors={themeColors} reducedMotion={reducedMotion} />
+            <NeuralIntelligenceScene themeColors={themeColors} reducedMotion={reducedMotion} />
           </Canvas>
         </Suspense>
       </div>

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light Theme — Mineral Teal & Cobalt Studio (Default) */
+/* Light Theme — Mineral Light (Default) */
 :root,
 :root[data-theme='light'] {
   --color-bg: #F3F5F7;
@@ -28,19 +28,19 @@
   --color-success-rgb: 21 128 61;
   --color-error-rgb: 185 28 28;
 
-  --color-accent-hover: #0D5D57;
-  --color-accent-soft: #DCEBE9;
-  --color-accent-2-soft: #DFE7F6;
-  --color-accent-contrast: #F8FAFC;
-  --color-success-soft: #DCEEE1;
-  --color-error-soft: #F3E0E0;
-  --color-shimmer-base: #E2E7EC;
-  --color-shimmer-highlight: #EEF2F5;
+  --color-accent-hover: #0F6762;
+  --color-accent-soft: #DCE8E9;
+  --color-accent-2-soft: #DBE3F4;
+  --color-accent-contrast: #FFFFFF;
+  --color-success-soft: #DDE9E4;
+  --color-error-soft: #EEE1E3;
+  --color-shimmer-base: #E6E9EC;
+  --color-shimmer-highlight: #DADDE0;
   --color-accent-btn-a: #0F766E;
-  --color-accent-btn-b: #1D4ED8;
+  --color-accent-btn-b: #0F6964;
 }
 
-/* Dark Theme — Deep Slate & Luminous Teal */
+/* Dark Theme — Deep Slate Dark */
 :root[data-theme='dark'] {
   --color-bg: #0B1117;
   --color-bg-alt: #111A24;
@@ -65,16 +65,16 @@
   --color-success-rgb: 74 222 128;
   --color-error-rgb: 248 113 113;
 
-  --color-accent-hover: #4BE0CD;
-  --color-accent-soft: #103235;
-  --color-accent-2-soft: #18293E;
+  --color-accent-hover: #4ADAC8;
+  --color-accent-soft: #113435;
+  --color-accent-2-soft: #1A2C40;
   --color-accent-contrast: #0B1117;
-  --color-success-soft: #142B22;
-  --color-error-soft: #311D22;
-  --color-shimmer-base: #16222E;
-  --color-shimmer-highlight: #213244;
-  --color-accent-btn-a: #0F766E;
-  --color-accent-btn-b: #2563EB;
+  --color-success-soft: #153228;
+  --color-error-soft: #312025;
+  --color-shimmer-base: #1D2329;
+  --color-shimmer-highlight: #30353B;
+  --color-accent-btn-a: #2DD4BF;
+  --color-accent-btn-b: #39C9CD;
 }
 
 @layer base {
@@ -105,7 +105,7 @@
   h2,
   h3,
   h4 {
-    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
     color: var(--color-text);
   }
 
@@ -191,7 +191,7 @@ html.theme-view-transition::view-transition-new(root) {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 16px;
-    box-shadow: 0 10px 30px -18px rgb(var(--color-text-rgb) / 0.12);
+    box-shadow: 0 12px 32px -22px rgb(var(--color-text-rgb) / 0.14);
     transition:
       border-color 220ms ease,
       background-color 240ms ease,
@@ -200,7 +200,7 @@ html.theme-view-transition::view-transition-new(root) {
 
   .studio-card:hover {
     border-color: var(--color-border-strong);
-    box-shadow: 0 22px 48px -22px rgb(var(--color-text-rgb) / 0.18);
+    box-shadow: 0 24px 50px -24px rgb(var(--color-text-rgb) / 0.18);
   }
 
   .studio-card-elevated {
@@ -209,25 +209,26 @@ html.theme-view-transition::view-transition-new(root) {
     border-radius: 16px;
   }
 
+  /* Restrained emerald → ochre/amber editorial display gradient */
   .studio-gradient-text {
-    background: linear-gradient(120deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+    background-image: linear-gradient(120deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .studio-btn-primary {
-    background: linear-gradient(120deg, var(--color-accent-btn-a) 0%, var(--color-accent-btn-b) 100%);
-    color: #F8FAFC;
-    border: 1px solid transparent;
+    background-image: linear-gradient(135deg, var(--color-accent-btn-a) 0%, var(--color-accent-btn-b) 100%);
+    color: var(--color-accent-contrast);
+    border: 1px solid rgb(var(--color-accent-rgb) / 0.28);
     border-radius: 10px;
-    box-shadow: 0 10px 26px -12px rgb(var(--color-accent-rgb) / 0.42);
-    transition: opacity 180ms ease, box-shadow 200ms ease, transform 180ms ease;
+    box-shadow: 0 12px 28px -14px rgb(var(--color-accent-rgb) / 0.55);
+    transition: filter 180ms ease, box-shadow 200ms ease, transform 180ms ease;
   }
 
   .studio-btn-primary:hover {
-    opacity: 0.94;
-    box-shadow: 0 14px 30px -10px rgb(var(--color-accent-2-rgb) / 0.45);
+    filter: brightness(1.06);
+    box-shadow: 0 16px 34px -12px rgb(var(--color-accent-rgb) / 0.62);
   }
 
   .studio-btn-secondary {
@@ -241,26 +242,26 @@ html.theme-view-transition::view-transition-new(root) {
   .studio-btn-secondary:hover {
     border-color: var(--color-accent);
     color: var(--color-accent);
-    background-color: var(--color-accent-soft);
+    background-color: var(--color-bg-alt);
   }
 
   .studio-tag {
     border: 1px solid var(--color-border);
-    background-color: var(--color-bg-alt);
+    background-color: var(--color-bg);
     color: var(--color-secondary);
     border-radius: 8px;
     transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 
   .studio-dot-grid {
-    background-image: radial-gradient(rgb(var(--color-text-rgb) / 0.1) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: radial-gradient(rgb(var(--color-text-rgb) / 0.085) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 
   .studio-line-grid {
     background-image:
-      linear-gradient(to right, rgb(var(--color-text-rgb) / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--color-text-rgb) / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--color-text-rgb) / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--color-text-rgb) / 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 

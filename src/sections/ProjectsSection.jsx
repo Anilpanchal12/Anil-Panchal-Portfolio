@@ -5,38 +5,24 @@ import { projects } from '../data/projects';
 import SectionHeader from '../components/SectionHeader';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
-import SelectionStackTray from '../components/SelectionStackTray';
-import CompareModal from '../components/CompareModal';
 import SwipeDeck from '../components/SwipeDeck';
 import EmptyState from '../components/EmptyState';
 
-export default function ProjectsSection({ onParticleBurst }) {
+export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
   const [viewMode, setViewMode] = useState('grid');
-  const [selectedIds, setSelectedIds] = useState([]);
   const [activeProject, setActiveProject] = useState(null);
-  const [compareOpen, setCompareOpen] = useState(false);
 
   const categories = useMemo(() => {
     const unique = new Set(projects.map((p) => p.category).filter(Boolean));
-    return ['All', ...Array.from(unique), 'Selected'];
+    return ['All', ...Array.from(unique)];
   }, []);
-
-  const selectedItems = useMemo(
-    () => projects.filter((p) => selectedIds.includes(p.id)),
-    [selectedIds]
-  );
 
   const visibleProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
-      if (activeCategory === 'Selected' && !selectedIds.includes(p.id)) return false;
-      if (
-        activeCategory !== 'All' &&
-        activeCategory !== 'Selected' &&
-        p.category !== activeCategory
-      ) {
+      if (activeCategory !== 'All' && p.category !== activeCategory) {
         return false;
       }
       if (!q) return true;
@@ -52,15 +38,7 @@ export default function ProjectsSection({ onParticleBurst }) {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [activeCategory, query, selectedIds]);
-
-  const toggleSelect = (id, event) => {
-    setSelectedIds((prev) => {
-      const exists = prev.includes(id);
-      if (!exists) onParticleBurst?.(event, 8);
-      return exists ? prev.filter((item) => item !== id) : [...prev, id];
-    });
-  };
+  }, [activeCategory, query]);
 
   const resetFilters = () => {
     setActiveCategory('All');
@@ -80,7 +58,7 @@ export default function ProjectsSection({ onParticleBurst }) {
           eyebrow="Projects"
           title="Selected"
           highlight="work."
-          description="Applied machine learning and full-stack data builds. Select multiple cards to stack and compare."
+          description="Applied machine learning and full-stack data builds."
           meta={`${visibleProjects.length} of ${projects.length} Shown`}
         />
 
@@ -89,7 +67,6 @@ export default function ProjectsSection({ onParticleBurst }) {
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter projects">
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
-              const isSelectedTab = cat === 'Selected';
               return (
                 <button
                   key={cat}
@@ -103,7 +80,7 @@ export default function ProjectsSection({ onParticleBurst }) {
                       : 'border-transparent bg-transparent text-stone hover:bg-paper-alt hover:text-ink'
                   }`}
                 >
-                  {isSelectedTab ? `Selected (${selectedIds.length})` : cat}
+                  {cat}
                 </button>
               );
             })}
@@ -166,29 +143,13 @@ export default function ProjectsSection({ onParticleBurst }) {
           </div>
         </div>
 
-        <SelectionStackTray
-          items={selectedItems}
-          label="Stacked Projects"
-          onRemove={(id) => setSelectedIds((prev) => prev.filter((item) => item !== id))}
-          onClearAll={() => setSelectedIds([])}
-          onCompare={() => setCompareOpen(true)}
-        />
-
         <AnimatePresence mode="wait">
           {visibleProjects.length === 0 ? (
             <EmptyState
               key="projects-empty"
               code="00"
-              title={
-                activeCategory === 'Selected'
-                  ? 'Your comparison stack is empty'
-                  : 'No projects match your filter'
-              }
-              description={
-                activeCategory === 'Selected'
-                  ? 'Click "Select" on any project card to build a side-by-side stack.'
-                  : 'Try clearing your search keyword or switching back to all projects.'
-              }
+              title="No projects match your filter"
+              description="Try clearing your search keyword or switching back to all projects."
               actions={
                 <button
                   type="button"
@@ -215,8 +176,6 @@ export default function ProjectsSection({ onParticleBurst }) {
                   <div className="mx-auto max-w-3xl">
                     <ProjectCard
                       project={project}
-                      selected={selectedIds.includes(project.id)}
-                      onToggleSelect={toggleSelect}
                       onOpenDetails={setActiveProject}
                     />
                   </div>
@@ -244,8 +203,6 @@ export default function ProjectsSection({ onParticleBurst }) {
                 >
                   <ProjectCard
                     project={project}
-                    selected={selectedIds.includes(project.id)}
-                    onToggleSelect={toggleSelect}
                     onOpenDetails={setActiveProject}
                   />
                 </motion.div>
@@ -258,14 +215,6 @@ export default function ProjectsSection({ onParticleBurst }) {
       <ProjectModal
         project={activeProject}
         onClose={() => setActiveProject(null)}
-      />
-
-      <CompareModal
-        open={compareOpen}
-        onClose={() => setCompareOpen(false)}
-        title="Project Stack Comparison"
-        items={selectedItems}
-        type="project"
       />
     </section>
   );

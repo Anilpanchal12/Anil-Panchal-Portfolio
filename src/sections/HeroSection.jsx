@@ -6,7 +6,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import GlassCrystalCanvas from '../components/three/GlassCrystalCanvas';
 import MagneticButton from '../components/MagneticButton';
 
-const HERO_LAPTOP_CAMERA = { position: [0, 0.38, 5.55], fov: 38 };
+const HERO_LAPTOP_CAMERA = { position: [0, 2.3, 7.09], fov: 36 };
 
 export default function HeroSection({ onParticleBurst }) {
   const sectionRef = useRef(null);
@@ -35,34 +35,32 @@ export default function HeroSection({ onParticleBurst }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       aria-label="Introduction"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-paper pb-16 pt-28 lg:pt-28 theme-surface"
+      className="relative flex min-h-screen flex-col justify-center overflow-x-clip bg-paper pb-14 pt-24 lg:pt-24 theme-surface"
     >
-      {/* Subtle layered studio dot-grid & soft directional glow */}
+      {/* Subtle architectural dot grid & restrained ambient horizon washes */}
       <div
         aria-hidden="true"
-        className="studio-dot-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_25%,transparent_80%)]"
+        className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-signal/[0.08] blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full opacity-[0.14] blur-[110px]"
-        style={{ background: 'var(--color-accent)' }}
+        className="pointer-events-none absolute bottom-12 right-12 h-80 w-80 rounded-full bg-cobalt/[0.07] blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-12 h-96 w-96 rounded-full opacity-[0.13] blur-[120px]"
-        style={{ background: 'var(--color-accent-2)' }}
+        className="studio-dot-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_20%,transparent_78%)]"
       />
 
-      <div className="studio-container relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left Oversized Name & Editorial Intro */}
-        <div className="order-2 min-w-0 max-w-full lg:order-1 lg:col-span-6">
+      <div className="studio-container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
+        {/* Left Editorial Typography */}
+        <div className="order-2 min-w-0 max-w-full lg:order-1 lg:col-span-6 xl:col-span-5">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 shadow-studio"
+            className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden="true" />
             <span className="font-mono text-[11px] font-medium text-ink">
               {profile.availability}
             </span>
@@ -81,7 +79,7 @@ export default function HeroSection({ onParticleBurst }) {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl xl:text-[5.25rem]"
+            className="font-display text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[4.25rem] xl:text-[4.85rem]"
           >
             {profile.firstName}{' '}
             <span className="studio-gradient-text block sm:inline">
@@ -148,7 +146,7 @@ export default function HeroSection({ onParticleBurst }) {
               {profile.heroFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-xl border border-line bg-surface p-3.5 shadow-studio theme-surface"
+                  className="rounded-xl border border-line bg-surface p-3.5 theme-surface"
                 >
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
                     {fact.label}
@@ -165,15 +163,15 @@ export default function HeroSection({ onParticleBurst }) {
           )}
         </div>
 
-        {/* Right 3D Laptop Stage (preserved exact implementation) */}
+        {/* Right 3D Laptop — completely frameless & transparent background */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.78, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="order-1 min-w-0 max-w-full lg:order-2 lg:col-span-6"
+          className="order-1 min-w-0 max-w-full bg-transparent lg:order-2 lg:col-span-6 xl:col-span-7"
         >
           <div
-            className="studio-card relative overflow-hidden"
+            className="relative h-[300px] w-full bg-transparent sm:h-[380px] md:h-[420px] lg:h-[500px] xl:h-[540px]"
             style={
               reducedMotion
                 ? undefined
@@ -183,32 +181,10 @@ export default function HeroSection({ onParticleBurst }) {
                   }
             }
           >
-            {/* Minimal studio viewport chrome */}
-            <div className="flex items-center justify-between border-b border-line bg-paper-alt/80 px-4 py-2.5">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-signal/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-cobalt/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-              </div>
-              <span className="font-mono text-[10px] text-muted">
-                workspace.3d — interactive
-              </span>
-              <span className="font-mono text-[10px] font-medium text-signal">
-                3D
-              </span>
-            </div>
-
-            <div className="relative h-[320px] w-full bg-gradient-to-b from-surface to-paper-alt sm:h-[420px] lg:h-[520px]">
-              <GlassCrystalCanvas
-                className="h-full w-full"
-                camera={HERO_LAPTOP_CAMERA}
-              />
-            </div>
-
-            <div className="flex items-center justify-between border-t border-line bg-surface px-4 py-2 font-mono text-[10px] text-muted">
-              <span className="truncate">{profile.focusLine}</span>
-              <span className="shrink-0 text-stone">Drag to orbit</span>
-            </div>
+            <GlassCrystalCanvas
+              className="h-full w-full"
+              camera={HERO_LAPTOP_CAMERA}
+            />
           </div>
         </motion.div>
       </div>

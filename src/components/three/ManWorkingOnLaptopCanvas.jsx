@@ -6,11 +6,11 @@ import { useThemeColors } from '../../hooks/useThemeColors';
 import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
 import ThreeSkeleton from '../ThreeSkeleton';
 
-const HeroSculptureScene = lazy(() => import('./HeroSculptureScene'));
+const ManWorkingOnLaptopScene = lazy(() => import('./ManWorkingOnLaptopScene'));
 
-const DEFAULT_CAMERA = { position: [0, 0.25, 6.2], fov: 42 };
+const DEFAULT_CAMERA = { position: [0, 1.52, 6.87], fov: 36 };
 
-export default function HeroSculptureCanvas({
+export default function ManWorkingOnLaptopCanvas({
   className = 'h-full w-full',
   camera = DEFAULT_CAMERA,
 }) {
@@ -25,19 +25,24 @@ export default function HeroSculptureCanvas({
   if (!webglSupported || contextLost) {
     return (
       <div className={`w-full ${className}`}>
-        <EditorialFallbackVisual />
+        <EditorialFallbackVisual variant="developer" />
       </div>
     );
   }
 
   return (
-    <SceneErrorBoundary fallback={<EditorialFallbackVisual />}>
+    <SceneErrorBoundary
+      variant="developer"
+      fallback={<EditorialFallbackVisual variant="developer" />}
+    >
       <div
         className={`relative w-full min-w-0 max-w-full cursor-grab overflow-hidden active:cursor-grabbing ${className}`}
         role="img"
-        aria-label="Interactive 3D architectural data sculpture"
+        aria-label="Interactive 3D illustration of a developer sitting at a desk working on a laptop"
       >
-        <Suspense fallback={<ThreeSkeleton label="Loading orbital sphere" variant="sphere" />}>
+        <Suspense
+          fallback={<ThreeSkeleton label="Loading developer scene" variant="developer" />}
+        >
           <Canvas
             style={{ width: '100%', height: '100%', display: 'block' }}
             dpr={[1, 1.5]}
@@ -45,6 +50,7 @@ export default function HeroSculptureCanvas({
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             frameloop={reducedMotion ? 'demand' : 'always'}
             onCreated={({ gl }) => {
+              gl.setClearColor(0x000000, 0);
               cleanupRef.current?.();
               const onLost = (e) => {
                 e.preventDefault();
@@ -59,7 +65,7 @@ export default function HeroSculptureCanvas({
               };
             }}
           >
-            <HeroSculptureScene themeColors={themeColors} reducedMotion={reducedMotion} />
+            <ManWorkingOnLaptopScene themeColors={themeColors} reducedMotion={reducedMotion} />
           </Canvas>
         </Suspense>
       </div>

@@ -7,11 +7,11 @@ import { siteConfig } from '../config/site';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import SectionHeader from '../components/SectionHeader';
 import MediaWithSkeleton from '../components/MediaWithSkeleton';
-import HeroSculptureCanvas from '../components/three/HeroSculptureCanvas';
+import ManWorkingOnLaptopCanvas from '../components/three/ManWorkingOnLaptopCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ABOUT_SCULPTURE_CAMERA = { position: [0, 0.25, 7.1], fov: 42 };
+const ABOUT_DEV_CAMERA = { position: [0, 1.52, 6.87], fov: 36 };
 
 export default function AboutSection() {
   const sectionRef = useRef(null);
@@ -106,16 +106,15 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Orbital Data Sphere (preserved exact implementation) */}
+          {/* Right 3D Developer Illustration (replaces Data Architecture object) */}
           <div className="about-reveal studio-card flex flex-col overflow-hidden lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-line bg-paper-alt/70 px-5 py-3 font-mono text-[11px] text-muted">
-              <span>orbital_data_sphere.3d</span>
+            <div className="flex items-center justify-end border-b border-line bg-paper-alt/70 px-5 py-3 font-mono text-[11px] text-muted">
               <span className="font-medium text-signal">Interactive</span>
             </div>
-            <div className="flex-1 bg-gradient-to-b from-surface to-paper-alt">
-              <HeroSculptureCanvas
-                className="h-64 sm:h-72 lg:h-full lg:min-h-[340px]"
-                camera={ABOUT_SCULPTURE_CAMERA}
+            <div className="flex-1 bg-paper-alt/40">
+              <ManWorkingOnLaptopCanvas
+                className="h-72 sm:h-80 lg:h-full lg:min-h-[380px]"
+                camera={ABOUT_DEV_CAMERA}
               />
             </div>
           </div>

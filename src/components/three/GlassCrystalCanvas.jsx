@@ -6,10 +6,10 @@ import { useThemeColors } from '../../hooks/useThemeColors';
 import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
 import ThreeSkeleton from '../ThreeSkeleton';
 
-// Replaces the former Geometric Crystal with the adapted 3D Laptop scene
+// Hosts the adapted 3D Laptop scene with a completely transparent background
 const LaptopScene = lazy(() => import('./LaptopScene'));
 
-const DEFAULT_CAMERA = { position: [0, 0.35, 5.2], fov: 38 };
+const DEFAULT_CAMERA = { position: [0, 2.3, 7.09], fov: 36 };
 
 export default function GlassCrystalCanvas({
   className = 'h-64',
@@ -25,27 +25,38 @@ export default function GlassCrystalCanvas({
 
   if (!webglSupported || contextLost) {
     return (
-      <div className={`w-full ${className}`}>
-        <EditorialFallbackVisual variant="laptop" />
+      <div className={`w-full bg-transparent ${className}`}>
+        <EditorialFallbackVisual variant="laptop" transparent />
       </div>
     );
   }
 
   return (
-    <SceneErrorBoundary variant="laptop" fallback={<EditorialFallbackVisual variant="laptop" />}>
+    <SceneErrorBoundary
+      variant="laptop"
+      fallback={<EditorialFallbackVisual variant="laptop" transparent />}
+    >
       <div
-        className={`relative w-full min-w-0 max-w-full cursor-grab overflow-hidden active:cursor-grabbing ${className}`}
+        className={`relative w-full min-w-0 max-w-full cursor-grab overflow-visible bg-transparent active:cursor-grabbing ${className}`}
         role="img"
         aria-label="Interactive 3D laptop displaying a data analysis workspace"
       >
-        <Suspense fallback={<ThreeSkeleton label="Loading 3D laptop" variant="laptop" />}>
+        <Suspense
+          fallback={<ThreeSkeleton label="Loading 3D laptop" variant="laptop" transparent />}
+        >
           <Canvas
-            style={{ width: '100%', height: '100%', display: 'block' }}
+            style={{
+              width: '100%',
+              height: '100%',
+              display: 'block',
+              background: 'transparent',
+            }}
             dpr={[1, 1.5]}
             camera={camera}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             frameloop={reducedMotion ? 'demand' : 'always'}
             onCreated={({ gl }) => {
+              gl.setClearColor(0x000000, 0);
               cleanupRef.current?.();
               const onLost = (e) => {
                 e.preventDefault();

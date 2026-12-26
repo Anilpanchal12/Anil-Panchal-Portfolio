@@ -5,7 +5,7 @@ import { skillCategories } from '../data/skills';
 import SectionHeader from '../components/SectionHeader';
 import SkillsGrid from '../components/SkillsGrid';
 import EmptyState from '../components/EmptyState';
-import DataCubeCanvas from '../components/three/DataCubeCanvas';
+import NeuralIntelligenceCanvas from '../components/three/NeuralIntelligenceCanvas';
 
 export default function SkillsSection() {
   const [selectedId, setSelectedId] = useState('all');
@@ -36,12 +36,11 @@ export default function SkillsSection() {
         {/* Studio Cube + Interactive Filter Bar */}
         <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="studio-card flex flex-col overflow-hidden lg:col-span-4">
-            <div className="flex items-center justify-between border-b border-line bg-paper-alt/70 px-4 py-2.5 font-mono text-[11px] text-muted">
-              <span>data_cube.3d</span>
+            <div className="flex items-center justify-end border-b border-line bg-paper-alt/70 px-4 py-2.5 font-mono text-[11px] text-muted">
               <span className="font-medium text-signal">Drag</span>
             </div>
-            <div className="bg-gradient-to-b from-surface to-paper-alt">
-              <DataCubeCanvas className="h-56 sm:h-64" />
+            <div className="flex-1 bg-paper-alt/40">
+              <NeuralIntelligenceCanvas className="h-64 sm:h-72 lg:h-full lg:min-h-[280px]" />
             </div>
           </div>
 

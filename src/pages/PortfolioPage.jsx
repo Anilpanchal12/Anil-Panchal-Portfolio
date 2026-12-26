@@ -92,7 +92,7 @@ export default function PortfolioPage() {
           <HeroSection onParticleBurst={triggerBurst} />
           <AboutSection />
           <SkillsSection />
-          <ProjectsSection onParticleBurst={triggerBurst} />
+          <ProjectsSection />
           <ExperienceSection />
           <CertificatesSection onParticleBurst={triggerBurst} />
           <EducationSection />

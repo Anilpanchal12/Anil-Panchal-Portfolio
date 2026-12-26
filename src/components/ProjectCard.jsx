@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, ExternalLink, Github, Plus } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import TiltCard from './TiltCard';
 import MediaWithSkeleton from './MediaWithSkeleton';
 import { useThemeColors } from '../hooks/useThemeColors';
@@ -92,16 +92,12 @@ function ProjectSchematic({ variant = 'default' }) {
 export default function ProjectCard({
   project,
   onOpenDetails,
-  selected = false,
-  onToggleSelect,
 }) {
   return (
     <TiltCard
       as="article"
       maxTilt={3}
-      className={`studio-card group flex h-full flex-col overflow-hidden ${
-        selected ? '!border-signal ring-2 ring-signal/25' : ''
-      }`}
+      className="studio-card group flex h-full flex-col overflow-hidden"
     >
       {/* Showcase Header */}
       <div className="relative overflow-hidden border-b border-line">
@@ -117,42 +113,12 @@ export default function ProjectCard({
           <ProjectSchematic variant={project.visualVariant} />
         )}
 
-        {/* Top floating badges */}
+        {/* Top floating badge */}
         <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/92 px-3 py-1 font-mono text-[11px] font-medium text-ink backdrop-blur-sm">
             {project.index && <span className="text-signal">{project.index}</span>}
             <span>{project.category || 'Project'}</span>
           </span>
-
-          {onToggleSelect && (
-            <button
-              type="button"
-              onClick={(e) => onToggleSelect(project.id, e)}
-              aria-pressed={selected}
-              aria-label={
-                selected
-                  ? `Remove ${project.title} from stack`
-                  : `Select ${project.title} to compare`
-              }
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-[11px] font-medium backdrop-blur-sm transition ${
-                selected
-                  ? 'border-signal bg-signal text-accent-contrast'
-                  : 'border-line-strong bg-surface/92 text-ink hover:border-signal hover:text-signal'
-              }`}
-            >
-              {selected ? (
-                <>
-                  <Check className="h-3 w-3" />
-                  Stacked
-                </>
-              ) : (
-                <>
-                  <Plus className="h-3 w-3" />
-                  Select
-                </>
-              )}
-            </button>
-          )}
         </div>
 
         {/* Bottom status pill (only rendered when data exists) */}

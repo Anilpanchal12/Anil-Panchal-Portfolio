@@ -35,7 +35,7 @@ export default function SectionHeader({
             isCenter ? '' : ''
           }`}
         >
-          {index && <span className="font-medium text-cobalt">{index}</span>}
+          {index && <span className="font-semibold text-cobalt">{index}</span>}
           <span className="text-signal">
             &lt;{tagName} /&gt;
           </span>
