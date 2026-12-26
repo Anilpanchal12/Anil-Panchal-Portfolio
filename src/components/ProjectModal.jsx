@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ExternalLink, Github, X } from 'lucide-react';
 import MediaWithSkeleton from './MediaWithSkeleton';
+import TechIcon from './TechIcon';
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -132,16 +133,16 @@ export default function ProjectModal({ project, onClose }) {
                 <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
                   Tech Stack
                 </h4>
-                <div className="flex flex-wrap gap-2">
+                <ul
+                  className="flex flex-wrap items-start gap-x-3 gap-y-4"
+                  aria-label={`${project.title} technology stack`}
+                >
                   {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="studio-tag px-2.5 py-1 font-mono text-xs text-ink"
-                    >
-                      {tech}
-                    </span>
+                    <li key={tech}>
+                      <TechIcon name={tech} size="md" />
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
 

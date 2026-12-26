@@ -8,6 +8,7 @@ import {
   Terminal,
   Wrench,
 } from 'lucide-react';
+import TechIcon from './TechIcon';
 
 const iconMap = {
   brain: BrainCircuit,
@@ -21,6 +22,8 @@ const iconMap = {
 
 /**
  * Categorized Studio Skill Tiles driven from src/data/skills.js.
+ * Renders recognizable local technology logos with hover & focus tooltips
+ * exposing full technology names and proficiency levels for accessibility.
  */
 export default function SkillsGrid({ categories = [] }) {
   if (categories.length === 0) return null;
@@ -61,14 +64,13 @@ export default function SkillsGrid({ categories = [] }) {
               </span>
             </div>
 
-            {/* Interactive Skill Tiles */}
-            <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {/* Recognizable local technology icons with centered labels underneath */}
+            <ul
+              className="mt-6 flex flex-wrap items-start gap-x-3 gap-y-4 sm:gap-x-4"
+              aria-label={`${category.title} technologies`}
+            >
               {(category.skills || []).map((skill, sIdx) => {
                 const name = typeof skill === 'string' ? skill : skill.name;
-                const SkillIcon =
-                  typeof skill === 'object' && skill.icon
-                    ? iconMap[skill.icon] || Terminal
-                    : Terminal;
                 const proficiency = typeof skill === 'object' ? skill.proficiency : '';
 
                 return (
@@ -77,18 +79,9 @@ export default function SkillsGrid({ categories = [] }) {
                     initial={{ opacity: 0, y: 8 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.28, delay: sIdx * 0.03 }}
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal/60 hover:bg-accent-soft/40"
+                    transition={{ duration: 0.26, delay: sIdx * 0.03 }}
                   >
-                    <span className="flex min-w-0 items-center gap-2.5 text-sm font-medium text-ink">
-                      <SkillIcon className="h-4 w-4 shrink-0 text-signal transition-transform duration-200 group-hover:scale-110" />
-                      <span className="truncate">{name}</span>
-                    </span>
-                    {proficiency && (
-                      <span className="shrink-0 rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-muted group-hover:text-signal">
-                        {proficiency}
-                      </span>
-                    )}
+                    <TechIcon name={name} subtitle={proficiency} size="lg" />
                   </motion.li>
                 );
               })}

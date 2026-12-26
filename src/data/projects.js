@@ -76,7 +76,7 @@ export const projects = [
     ],
     visualVariant: 'network',
     image: '',
-    githubUrl: (env.VITE_FOODEXPRESS_REPO || '').trim(),
+    githubUrl: ('https://github.com/Anilpanchal12/foodexpress').trim(),
     demoUrl: (env.VITE_FOODEXPRESS_DEMO || '').trim(),
   },
 ];

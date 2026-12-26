@@ -1,6 +1,7 @@
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import TiltCard from './TiltCard';
 import MediaWithSkeleton from './MediaWithSkeleton';
+import TechIcon from './TechIcon';
 import { useThemeColors } from '../hooks/useThemeColors';
 
 function ProjectSchematic({ variant = 'default' }) {
@@ -160,13 +161,16 @@ export default function ProjectCard({
         )}
 
         {project.technologies && project.technologies.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-1.5">
+          <ul
+            className="mt-5 flex flex-wrap items-start gap-x-2.5 gap-y-3.5"
+            aria-label={`${project.title} technologies`}
+          >
             {project.technologies.map((tech) => (
-              <span key={tech} className="studio-tag px-2.5 py-1 font-mono text-[11px]">
-                {tech}
-              </span>
+              <li key={tech}>
+                <TechIcon name={tech} size="md" />
+              </li>
             ))}
-          </div>
+          </ul>
         )}
 
         {/* Footer actions */}
