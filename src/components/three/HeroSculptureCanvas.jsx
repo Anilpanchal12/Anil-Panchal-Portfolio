@@ -4,10 +4,16 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
+import ThreeSkeleton from '../ThreeSkeleton';
 
 const HeroSculptureScene = lazy(() => import('./HeroSculptureScene'));
 
-export default function HeroSculptureCanvas() {
+const DEFAULT_CAMERA = { position: [0, 0.25, 6.2], fov: 42 };
+
+export default function HeroSculptureCanvas({
+  className = 'h-full w-full',
+  camera = DEFAULT_CAMERA,
+}) {
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
   const themeColors = useThemeColors();
@@ -17,21 +23,25 @@ export default function HeroSculptureCanvas() {
   useEffect(() => () => cleanupRef.current?.(), []);
 
   if (!webglSupported || contextLost) {
-    return <EditorialFallbackVisual />;
+    return (
+      <div className={`w-full ${className}`}>
+        <EditorialFallbackVisual />
+      </div>
+    );
   }
 
   return (
     <SceneErrorBoundary fallback={<EditorialFallbackVisual />}>
       <div
-        className="relative h-full w-full min-w-0 max-w-full cursor-grab overflow-hidden active:cursor-grabbing"
+        className={`relative w-full min-w-0 max-w-full cursor-grab overflow-hidden active:cursor-grabbing ${className}`}
         role="img"
         aria-label="Interactive 3D architectural data sculpture"
       >
-        <Suspense fallback={<EditorialFallbackVisual />}>
+        <Suspense fallback={<ThreeSkeleton label="Loading orbital sphere" variant="sphere" />}>
           <Canvas
             style={{ width: '100%', height: '100%', display: 'block' }}
             dpr={[1, 1.5]}
-            camera={{ position: [0, 0.25, 6.2], fov: 42 }}
+            camera={camera}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             frameloop={reducedMotion ? 'demand' : 'always'}
             onCreated={({ gl }) => {

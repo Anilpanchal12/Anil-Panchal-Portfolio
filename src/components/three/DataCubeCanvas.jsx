@@ -4,6 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
+import ThreeSkeleton from '../ThreeSkeleton';
 
 const DataCubeScene = lazy(() => import('./DataCubeScene'));
 
@@ -31,7 +32,7 @@ export default function DataCubeCanvas({ className = 'h-72' }) {
         role="img"
         aria-label="Interactive 3D data cube matrix"
       >
-        <Suspense fallback={<EditorialFallbackVisual variant="cube" />}>
+        <Suspense fallback={<ThreeSkeleton label="Loading data cube" variant="cube" />}>
           <Canvas
             style={{ width: '100%', height: '100%', display: 'block' }}
             dpr={[1, 1.5]}

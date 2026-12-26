@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ExternalLink, Github, X } from 'lucide-react';
+import MediaWithSkeleton from './MediaWithSkeleton';
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -25,53 +26,60 @@ export default function ProjectModal({ project, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-dialog-title"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-ink bg-paper p-6 sm:p-9"
+            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line-strong bg-surface p-6 shadow-studio-hover sm:p-9 theme-surface"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-line-strong text-ink transition hover:border-signal hover:bg-signal hover:text-accent-contrast"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-lg border border-line-strong bg-paper text-ink transition hover:border-signal hover:text-signal"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="pr-12">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-signal">
-                {project.index ? `${project.index} / ` : ''}
-                {project.category || 'Project'}
-                {project.status ? ` · ${project.status}` : ''}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-medium text-signal">
+                  {project.index ? `${project.index} · ` : ''}
+                  {project.category || 'Project'}
+                </span>
+                {project.status && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-0.5 font-medium text-success">
+                    <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                    {project.status}
+                  </span>
+                )}
+              </div>
+
               <h3
                 id="project-dialog-title"
-                className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+                className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
               >
                 {project.title}
               </h3>
               {project.subtitle && (
-                <p className="mt-1 text-sm text-stone">{project.subtitle}</p>
+                <p className="mt-1 text-sm font-medium text-stone">{project.subtitle}</p>
               )}
             </div>
 
             {project.image && (
-              <div className="mt-6 overflow-hidden border border-line">
-                <img
+              <div className="mt-6 overflow-hidden rounded-xl border border-line">
+                <MediaWithSkeleton
                   src={project.image}
                   alt={project.title}
-                  loading="lazy"
-                  className="max-h-72 w-full object-cover"
+                  wrapperClassName="max-h-72 w-full"
                 />
               </div>
             )}
@@ -82,7 +90,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.highlights && project.highlights.length > 0 && (
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-stone">
+                <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
                   Implementation Notes
                 </h4>
                 <ul className="space-y-2.5">
@@ -98,14 +106,14 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.architecture && project.architecture.length > 0 && (
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-stone">
+                <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
                   System Flow
                 </h4>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {project.architecture.map((node) => (
                     <div
                       key={node.step}
-                      className="border border-line bg-surface-elevated p-3.5"
+                      className="rounded-xl border border-line bg-paper p-4"
                     >
                       <p className="font-mono text-[11px] font-semibold text-signal">
                         {node.step} · {node.label}
@@ -121,14 +129,14 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.technologies && project.technologies.length > 0 && (
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-stone">
-                  Stack
+                <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+                  Tech Stack
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="editorial-tag px-2.5 py-1 font-mono text-xs text-ink"
+                      className="studio-tag px-2.5 py-1 font-mono text-xs text-ink"
                     >
                       {tech}
                     </span>
@@ -143,13 +151,13 @@ export default function ProjectModal({ project, onClose }) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-btn-primary inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider"
+                  className="studio-btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold"
                 >
                   <Github className="h-4 w-4" />
                   View Repository
                 </a>
               ) : (
-                <span className="border border-dashed border-line-strong px-3.5 py-2 font-mono text-[11px] text-stone">
+                <span className="rounded-lg border border-dashed border-line-strong px-3.5 py-2 font-mono text-[11px] text-muted">
                   Repository URL configurable in src/data/projects.js or .env
                 </span>
               )}
@@ -159,7 +167,7 @@ export default function ProjectModal({ project, onClose }) {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider"
+                  className="studio-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Live Demo

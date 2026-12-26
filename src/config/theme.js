@@ -1,52 +1,60 @@
 /**
- * Centralized Theme Configuration — Light (default) & Dark Palettes
- * ---------------------------------------------------------------------------
- * Change any hex value below to update the entire site — HTML, CSS variables,
- * Tailwind utilities, SVG diagrams, and all Three.js 3D materials/lighting.
+ * Centralized Theme Configuration — "Mineral Teal & Cobalt Studio"
+ * Light (default), Dark, and System preference support.
+ * Keeps property keys compatible with existing Three.js scenes without
+ * modifying any internal 3D scene files.
  */
 
 export const THEME_STORAGE_KEY = 'portfolio-theme';
+export const THEME_MODES = ['light', 'dark', 'system'];
 
 export const palettes = {
-  // Default: Paper White Editorial
   light: {
     id: 'light',
-    name: 'Paper White',
+    name: 'Mineral Light',
     isDark: false,
     colors: {
-      background: '#F4F4F1',      // Paper white
-      surface: '#EAEAE6',         // Subtle tinted surface
-      surfaceElevated: '#FAFAF8', // Crisp card paper
-      text: '#181818',            // Ink black
-      secondary: '#62625E',       // Stone grey
-      accent: '#C8371D',          // Signal red
-      border: '#D5D5D0',          // Hairline rule
-      borderStrong: '#B4B4AD',    // Emphasized rule
-      laptopBody: '#CECFD3',      // Aluminum chassis (Light theme)
-      laptopKeyboard: '#181818',  // Anodized deck & keyboard
+      background: '#F3F5F7',        // Main background
+      backgroundAlt: '#E8EDF2',     // Secondary background
+      surface: '#FFFFFF',           // Surface / card
+      surfaceElevated: '#FFFFFF',   // Elevated surface
+      text: '#0E1726',              // Primary text
+      secondary: '#475569',         // Secondary text
+      muted: '#64748B',             // Muted text
+      accent: '#0F766E',            // Primary accent (Deep Teal)
+      accentSecondary: '#1D4ED8',   // Secondary accent (Cobalt Blue)
+      border: '#D1DAE3',            // Hairline border
+      borderStrong: '#AEBCCB',      // Emphasized border
+      success: '#15803D',           // Success state
+      error: '#B91C1C',             // Error state
+      laptopBody: '#CECFD3',        // Compatible aluminum chassis (Light)
+      laptopKeyboard: '#181818',    // Compatible deck & keyboard
     },
   },
-  // Complementary Dark Editorial Palette
   dark: {
     id: 'dark',
-    name: 'Ink Dark',
+    name: 'Deep Slate Dark',
     isDark: true,
     colors: {
-      background: '#121212',      // Deep charcoal paper
-      surface: '#1E1E1E',         // Card / elevated surface
-      surfaceElevated: '#1E1E1E', // Card surface
-      text: '#F4F4F1',            // Warm paper white
-      secondary: '#B5B5AF',       // Soft stone grey
-      accent: '#F05A40',          // Luminous signal coral-red
-      border: '#343434',          // Crisp dark hairline
-      borderStrong: '#4D4D49',    // Emphasized dark rule
-      laptopBody: '#AEB2B8',      // Brushed aluminum chassis (Dark theme)
-      laptopKeyboard: '#181818',  // Anodized deck & keyboard
+      background: '#0B1117',        // Main background
+      backgroundAlt: '#111A24',     // Secondary background
+      surface: '#15202B',           // Surface / card
+      surfaceElevated: '#1C2A38',   // Elevated surface
+      text: '#F1F5F9',              // Primary text
+      secondary: '#94A3B8',         // Secondary text
+      muted: '#74869B',             // Muted text
+      accent: '#2DD4BF',            // Primary accent (Luminous Teal)
+      accentSecondary: '#60A5FA',   // Secondary accent (Sky Cobalt)
+      border: '#243445',            // Hairline border
+      borderStrong: '#374B61',      // Emphasized border
+      success: '#4ADE80',           // Success state
+      error: '#F87171',             // Error state
+      laptopBody: '#AEB2B8',        // Compatible aluminum chassis (Dark)
+      laptopKeyboard: '#181818',    // Compatible deck & keyboard
     },
   },
 };
 
-// Backwards-compatible default export
 export const activePalette = 'light';
 export const theme = palettes[activePalette];
 
@@ -84,13 +92,22 @@ export function mixHex(hexA, hexB, amount = 0.5) {
     .join('')}`;
 }
 
-export function resolvePalette(mode = 'light') {
-  return palettes[mode] || palettes.light;
+export function getSystemPrefersDark() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-/**
- * Apply the chosen theme mode ('light' | 'dark') or palette object to <html>.
- */
+export function resolveThemeMode(preference = 'light') {
+  if (preference === 'dark') return 'dark';
+  if (preference === 'system') return getSystemPrefersDark() ? 'dark' : 'light';
+  return 'light';
+}
+
+export function resolvePalette(modeOrPreference = 'light') {
+  const resolved = resolveThemeMode(modeOrPreference);
+  return palettes[resolved] || palettes.light;
+}
+
 export function applyTheme(modeOrPalette = 'light') {
   if (typeof document === 'undefined') return resolvePalette('light');
   const palette =
@@ -101,47 +118,64 @@ export function applyTheme(modeOrPalette = 'light') {
         : resolvePalette('light');
 
   const root = document.documentElement;
-  const { background, text, secondary, accent } = palette.colors;
+  const c = palette.colors;
   const isDark = Boolean(palette.isDark);
 
-  const surface = palette.colors.surface || mixHex(background, text, isDark ? 0.06 : 0.032);
-  const surfaceElevated =
-    palette.colors.surfaceElevated || (isDark ? surface : mixHex(background, '#FFFFFF', 0.58));
-  const border = palette.colors.border || mixHex(background, text, 0.16);
-  const borderStrong = palette.colors.borderStrong || mixHex(background, text, 0.28);
-  const accentHover = isDark ? mixHex(accent, '#FFFFFF', 0.12) : mixHex(accent, text, 0.16);
-  const accentSoft = mixHex(background, accent, isDark ? 0.18 : 0.09);
+  const accentHover = isDark ? mixHex(c.accent, '#FFFFFF', 0.14) : mixHex(c.accent, c.text, 0.16);
+  const accentSoft = mixHex(c.background, c.accent, isDark ? 0.16 : 0.1);
+  const accentSecondarySoft = mixHex(c.background, c.accentSecondary, isDark ? 0.16 : 0.09);
+  const successSoft = mixHex(c.background, c.success, isDark ? 0.16 : 0.1);
+  const errorSoft = mixHex(c.background, c.error, isDark ? 0.16 : 0.09);
+  const shimmerBase = mixHex(c.background, c.text, isDark ? 0.08 : 0.055);
+  const shimmerHighlight = mixHex(c.background, c.text, isDark ? 0.16 : 0.11);
 
-  const [ar, ag, ab] = hexToRgbTriplet(accent).split(' ').map(Number);
+  // Pick high-contrast ink on top of primary accent fills (WCAG AA+)
+  const [ar, ag, ab] = hexToRgbTriplet(c.accent).split(' ').map(Number);
   const luminance = (0.299 * ar + 0.587 * ag + 0.114 * ab) / 255;
-  const accentContrast = luminance > 0.62 ? '#121212' : '#FAF9F6';
+  const accentContrast = luminance > 0.55 ? '#0B1117' : '#F8FAFC';
 
   root.setAttribute('data-theme', palette.id || (isDark ? 'dark' : 'light'));
+  if (typeof modeOrPalette === 'string') {
+    root.setAttribute('data-theme-preference', modeOrPalette);
+  }
   root.classList.toggle('dark', isDark);
   root.style.colorScheme = isDark ? 'dark' : 'light';
-  // Clear any inline backgroundColor written by the pre-paint anti-flash script
   root.style.backgroundColor = '';
 
-  root.style.setProperty('--color-bg', background);
-  root.style.setProperty('--color-text', text);
-  root.style.setProperty('--color-secondary', secondary);
-  root.style.setProperty('--color-accent', accent);
+  root.style.setProperty('--color-bg', c.background);
+  root.style.setProperty('--color-bg-alt', c.backgroundAlt);
+  root.style.setProperty('--color-surface', c.surface);
+  root.style.setProperty('--color-surface-elevated', c.surfaceElevated);
+  root.style.setProperty('--color-text', c.text);
+  root.style.setProperty('--color-secondary', c.secondary);
+  root.style.setProperty('--color-muted', c.muted);
+  root.style.setProperty('--color-accent', c.accent);
+  root.style.setProperty('--color-accent-2', c.accentSecondary);
+  root.style.setProperty('--color-border', c.border);
+  root.style.setProperty('--color-border-strong', c.borderStrong);
+  root.style.setProperty('--color-success', c.success);
+  root.style.setProperty('--color-error', c.error);
 
-  root.style.setProperty('--color-bg-rgb', hexToRgbTriplet(background));
-  root.style.setProperty('--color-text-rgb', hexToRgbTriplet(text));
-  root.style.setProperty('--color-secondary-rgb', hexToRgbTriplet(secondary));
-  root.style.setProperty('--color-accent-rgb', hexToRgbTriplet(accent));
+  root.style.setProperty('--color-bg-rgb', hexToRgbTriplet(c.background));
+  root.style.setProperty('--color-bg-alt-rgb', hexToRgbTriplet(c.backgroundAlt));
+  root.style.setProperty('--color-text-rgb', hexToRgbTriplet(c.text));
+  root.style.setProperty('--color-secondary-rgb', hexToRgbTriplet(c.secondary));
+  root.style.setProperty('--color-accent-rgb', hexToRgbTriplet(c.accent));
+  root.style.setProperty('--color-accent-2-rgb', hexToRgbTriplet(c.accentSecondary));
+  root.style.setProperty('--color-success-rgb', hexToRgbTriplet(c.success));
+  root.style.setProperty('--color-error-rgb', hexToRgbTriplet(c.error));
 
-  root.style.setProperty('--color-surface', surface);
-  root.style.setProperty('--color-surface-elevated', surfaceElevated);
-  root.style.setProperty('--color-border', border);
-  root.style.setProperty('--color-border-strong', borderStrong);
   root.style.setProperty('--color-accent-hover', accentHover);
   root.style.setProperty('--color-accent-soft', accentSoft);
+  root.style.setProperty('--color-accent-2-soft', accentSecondarySoft);
   root.style.setProperty('--color-accent-contrast', accentContrast);
+  root.style.setProperty('--color-success-soft', successSoft);
+  root.style.setProperty('--color-error-soft', errorSoft);
+  root.style.setProperty('--color-shimmer-base', shimmerBase);
+  root.style.setProperty('--color-shimmer-highlight', shimmerHighlight);
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', background);
+  if (metaTheme) metaTheme.setAttribute('content', c.background);
 
   return palette;
 }
@@ -164,6 +198,7 @@ export function getActiveColors(mode) {
     text: read('--color-text', palette.colors.text),
     secondary: read('--color-secondary', palette.colors.secondary),
     accent: read('--color-accent', palette.colors.accent),
+    accentSecondary: read('--color-accent-2', palette.colors.accentSecondary),
     border: read('--color-border-strong', palette.colors.borderStrong),
     laptopBody: palette.colors.laptopBody,
     laptopKeyboard: palette.colors.laptopKeyboard,

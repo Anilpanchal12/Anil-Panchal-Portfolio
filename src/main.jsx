@@ -6,10 +6,12 @@ import { THEME_STORAGE_KEY, applyTheme } from './config/theme';
 import App from './App';
 import './styles/global.css';
 
-// Synchronously apply persisted or default light theme before first paint
+// Synchronously apply persisted preference (light | dark | system) before first paint
 try {
-  const initialMode = window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
-  applyTheme(initialMode);
+  const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+  const initialPref =
+    saved === 'dark' || saved === 'light' || saved === 'system' ? saved : 'light';
+  applyTheme(initialPref);
 } catch {
   applyTheme('light');
 }

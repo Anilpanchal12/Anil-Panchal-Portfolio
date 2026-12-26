@@ -13,26 +13,31 @@
       content="Anil Panchal, Data Scientist, Data Analyst, Machine Learning, Python, SQL, Power BI, Excel, NumPy, Pandas, Scikit-learn, FastAPI, React, PostgreSQL, Portfolio"
     />
     <meta name="author" content="Anil Panchal" />
-    <meta name="theme-color" content="#F4F4F1" />
+    <meta name="theme-color" content="#F3F5F7" />
 
-    <!-- Prevent theme flash before React hydrates -->
+    <!-- Prevent theme flash before React hydrates (supports light / dark / system) -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('portfolio-theme');
-          var mode = stored === 'dark' ? 'dark' : 'light';
+          var sysDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var pref =
+            stored === 'dark' || stored === 'light' || stored === 'system' ? stored : 'light';
+          var mode = pref === 'system' ? (sysDark ? 'dark' : 'light') : pref;
           var root = document.documentElement;
           root.setAttribute('data-theme', mode);
+          root.setAttribute('data-theme-preference', pref);
           if (mode === 'dark') {
             root.classList.add('dark');
             root.style.colorScheme = 'dark';
-            root.style.backgroundColor = '#121212';
+            root.style.backgroundColor = '#0B1117';
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#121212');
+            if (meta) meta.setAttribute('content', '#0B1117');
           } else {
             root.classList.remove('dark');
             root.style.colorScheme = 'light';
-            root.style.backgroundColor = '#F4F4F1';
+            root.style.backgroundColor = '#F3F5F7';
           }
         } catch (e) {}
       })();
@@ -57,11 +62,11 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Editorial Typography -->
+    <!-- Typography: Plus Jakarta Sans, DM Sans, Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 

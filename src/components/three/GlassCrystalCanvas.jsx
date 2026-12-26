@@ -4,11 +4,17 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { EditorialFallbackVisual, SceneErrorBoundary } from './SceneErrorBoundary';
+import ThreeSkeleton from '../ThreeSkeleton';
 
 // Replaces the former Geometric Crystal with the adapted 3D Laptop scene
 const LaptopScene = lazy(() => import('./LaptopScene'));
 
-export default function GlassCrystalCanvas({ className = 'h-64' }) {
+const DEFAULT_CAMERA = { position: [0, 0.35, 5.2], fov: 38 };
+
+export default function GlassCrystalCanvas({
+  className = 'h-64',
+  camera = DEFAULT_CAMERA,
+}) {
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
   const themeColors = useThemeColors();
@@ -32,11 +38,11 @@ export default function GlassCrystalCanvas({ className = 'h-64' }) {
         role="img"
         aria-label="Interactive 3D laptop displaying a data analysis workspace"
       >
-        <Suspense fallback={<EditorialFallbackVisual variant="laptop" />}>
+        <Suspense fallback={<ThreeSkeleton label="Loading 3D laptop" variant="laptop" />}>
           <Canvas
             style={{ width: '100%', height: '100%', display: 'block' }}
             dpr={[1, 1.5]}
-            camera={{ position: [0, 0.35, 5.2], fov: 38 }}
+            camera={camera}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
             frameloop={reducedMotion ? 'demand' : 'always'}
             onCreated={({ gl }) => {

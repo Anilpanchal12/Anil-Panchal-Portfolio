@@ -13,10 +13,13 @@ export function useTheme() {
   const palette = resolvePalette('light');
   return {
     themeMode: 'light',
+    preference: 'light',
+    resolvedMode: 'light',
     isDark: false,
     palette,
     colors: { ...getActiveColors('light'), isDark: false },
     setTheme: () => {},
     toggleTheme: () => {},
+    cycleTheme: () => {},
   };
 }

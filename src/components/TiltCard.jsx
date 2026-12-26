@@ -44,7 +44,7 @@ export default function TiltCard({
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       style={transformStyle}
-      className={`editorial-card min-w-0 max-w-full ${className}`}
+      className={`studio-card min-w-0 max-w-full ${className}`}
       {...props}
     >
       {children}

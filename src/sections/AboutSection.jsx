@@ -6,9 +6,12 @@ import { profile } from '../data/profile';
 import { siteConfig } from '../config/site';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import SectionHeader from '../components/SectionHeader';
-import GlassCrystalCanvas from '../components/three/GlassCrystalCanvas';
+import MediaWithSkeleton from '../components/MediaWithSkeleton';
+import HeroSculptureCanvas from '../components/three/HeroSculptureCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ABOUT_SCULPTURE_CAMERA = { position: [0, 0.25, 7.1], fov: 42 };
 
 export default function AboutSection() {
   const sectionRef = useRef(null);
@@ -20,10 +23,10 @@ export default function AboutSection() {
 
     const ctx = gsap.context(() => {
       gsap.from('.about-reveal', {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
+        duration: 0.6,
+        stagger: 0.08,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -42,37 +45,36 @@ export default function AboutSection() {
       ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
-      className="editorial-section"
+      className="studio-section studio-section-alt"
     >
-      <div className="editorial-container">
+      <div className="studio-container">
         <SectionHeader
           id="about-heading"
           index="01"
           eyebrow="About"
-          title="Clarity first,"
-          serifAccent="models second."
-          description="Grounded in computer engineering, analytical thinking, and practical decision support."
+          title="Turning data into"
+          highlight="clear decisions."
+          description="Grounded in computer engineering, analytical thinking, and practical problem solving."
+          meta={profile.location}
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Editorial Biography */}
-          <div className="about-reveal editorial-card flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Narrative Card */}
+          <div className="about-reveal studio-card flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
             <div>
               {profile.avatar && (
-                <div className="mb-6 h-24 w-24 overflow-hidden border border-line">
-                  <img
-                    src={profile.avatar}
-                    alt={profile.fullName}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+                <MediaWithSkeleton
+                  src={profile.avatar}
+                  alt={profile.fullName}
+                  wrapperClassName="mb-6 h-24 w-24 rounded-2xl border border-line"
+                />
               )}
 
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal">
-                {profile.focusLine}
+              <p className="font-mono text-xs font-medium text-signal">
+                // {profile.focusLine}
               </p>
-              <p className="mt-4 text-lg leading-relaxed text-ink sm:text-[1.22rem] sm:leading-[1.65]">
+
+              <p className="mt-5 font-display text-xl font-semibold leading-[1.45] tracking-[-0.01em] text-ink sm:text-2xl lg:text-[1.68rem]">
                 {profile.summary}
               </p>
             </div>
@@ -83,7 +85,7 @@ export default function AboutSection() {
                   {profile.careerInterests.map((role) => (
                     <span
                       key={role}
-                      className="editorial-tag px-2.5 py-1 font-mono text-[11px]"
+                      className="rounded-full border border-line bg-accent-2-soft px-3 py-1 font-mono text-[11px] font-medium text-cobalt"
                     >
                       {role}
                     </span>
@@ -95,68 +97,67 @@ export default function AboutSection() {
                 <a
                   href={resumeHref}
                   download={profile.resumeFileName || 'Resume.pdf'}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-signal transition hover:text-ink"
+                  className="studio-btn-secondary inline-flex items-center gap-2 px-4 py-2 font-mono text-xs font-medium"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-3.5 w-3.5 text-signal" />
                   Resume PDF
                 </a>
               )}
             </div>
           </div>
 
-          {/* Right column: Interactive 3D Laptop */}
-          <div className="about-reveal editorial-card relative flex flex-col overflow-hidden lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-line px-5 py-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
-                Fig. 02 — 3D Laptop
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal">
-                Interactive 3D
-              </span>
+          {/* Right Orbital Data Sphere (preserved exact implementation) */}
+          <div className="about-reveal studio-card flex flex-col overflow-hidden lg:col-span-5">
+            <div className="flex items-center justify-between border-b border-line bg-paper-alt/70 px-5 py-3 font-mono text-[11px] text-muted">
+              <span>orbital_data_sphere.3d</span>
+              <span className="font-medium text-signal">Interactive</span>
             </div>
-            <div className="flex-1 bg-paper/40">
-              <GlassCrystalCanvas className="h-64 sm:h-72 lg:h-full lg:min-h-[290px]" />
+            <div className="flex-1 bg-gradient-to-b from-surface to-paper-alt">
+              <HeroSculptureCanvas
+                className="h-64 sm:h-72 lg:h-full lg:min-h-[340px]"
+                camera={ABOUT_SCULPTURE_CAMERA}
+              />
             </div>
           </div>
         </div>
 
-        {/* Working pillars + Soft skills row */}
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {profile.pillars && profile.pillars.length > 0 && (
-            <div className="about-reveal editorial-card grid grid-cols-1 divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0 lg:col-span-9">
-              {profile.pillars.map((pillar) => (
-                <div key={pillar.title} className="p-6">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-xs font-semibold text-signal">
-                      {pillar.index}
-                    </span>
-                    <h3 className="font-display text-base font-bold text-ink">
-                      {pillar.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-stone">
-                    {pillar.description}
-                  </p>
-                </div>
+        {/* 3-Column Pillars Grid */}
+        {profile.pillars && profile.pillars.length > 0 && (
+          <div className="about-reveal mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {profile.pillars.map((pillar) => (
+              <div key={pillar.title} className="studio-card p-6 sm:p-7">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft font-mono text-xs font-semibold text-signal">
+                  {pillar.index}
+                </span>
+                <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-ink">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Working Style Row */}
+        {profile.softSkills && profile.softSkills.length > 0 && (
+          <div className="about-reveal mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <p className="shrink-0 font-mono text-xs font-medium text-muted">
+              working_style[]
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {profile.softSkills.map((item) => (
+                <span
+                  key={item}
+                  className="studio-tag px-3 py-1 text-xs font-medium text-ink"
+                >
+                  {item}
+                </span>
               ))}
             </div>
-          )}
-
-          {profile.softSkills && profile.softSkills.length > 0 && (
-            <div className="about-reveal editorial-card p-6 lg:col-span-3">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-stone">
-                Working Style
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {profile.softSkills.map((item) => (
-                  <span key={item} className="editorial-tag px-2.5 py-1 text-xs text-ink">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
