@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /**
  * Smooth skeleton-to-image transition for optional portfolio media
@@ -10,9 +10,15 @@ export default function MediaWithSkeleton({
   className = 'h-full w-full object-cover',
   wrapperClassName = 'h-full w-full',
   fallback = null,
+  loading = 'lazy',
 }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) return fallback;
 
@@ -27,7 +33,8 @@ export default function MediaWithSkeleton({
       <img
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={loading}
+        decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
         className={`${className} transition-opacity duration-500 ${

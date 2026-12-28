@@ -1,14 +1,15 @@
-import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Images } from 'lucide-react';
 import TiltCard from './TiltCard';
 import MediaWithSkeleton from './MediaWithSkeleton';
 import TechIcon from './TechIcon';
+import { getProjectMedia } from './ProjectGallery';
 import { useThemeColors } from '../hooks/useThemeColors';
 
 function ProjectSchematic({ variant = 'default' }) {
   const colors = useThemeColors();
 
   return (
-    <div className="studio-line-grid relative flex h-56 w-full items-center justify-center overflow-hidden bg-paper-alt theme-surface sm:h-64">
+    <div className="studio-line-grid relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-paper-alt theme-surface">
       {variant === 'regression' ? (
         <svg
           viewBox="0 0 380 180"
@@ -94,43 +95,56 @@ export default function ProjectCard({
   project,
   onOpenDetails,
 }) {
+  const media = getProjectMedia(project);
+  const cover = media[0];
+  const shotCount = media.length;
+
   return (
     <TiltCard
       as="article"
       maxTilt={3}
       className="studio-card group flex h-full flex-col overflow-hidden"
     >
-      {/* Showcase Header */}
-      <div className="relative overflow-hidden border-b border-line">
-        {project.image ? (
-          <MediaWithSkeleton
-            src={project.image}
-            alt={project.title}
-            wrapperClassName="h-56 w-full sm:h-64"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-            fallback={<ProjectSchematic variant={project.visualVariant} />}
-          />
-        ) : (
-          <ProjectSchematic variant={project.visualVariant} />
-        )}
-
-        {/* Top floating badge */}
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/92 px-3 py-1 font-mono text-[11px] font-medium text-ink backdrop-blur-sm">
-            {project.index && <span className="text-signal">{project.index}</span>}
+      {/* Showcase Header — full screenshot visible with crisp, opaque badges */}
+      <div className="relative border-b border-line bg-paper-alt theme-surface">
+        {/* Top bar: Category badge keeps screenshot headers 100% unobstructed */}
+        <div className="relative z-10 flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
+            {project.index && <span className="font-semibold text-signal">{project.index}</span>}
             <span>{project.category || 'Project'}</span>
           </span>
+
+          <div className="flex items-center gap-2">
+            {project.status && (
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 py-1 font-mono text-[10px] font-medium text-ink shadow-sm">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
+                {project.status}
+              </span>
+            )}
+
+            {shotCount > 1 && (
+              <span className="inline-flex items-center gap-1 rounded-md border border-line-strong bg-surface px-2.5 py-1 font-mono text-[10px] font-medium text-ink shadow-sm">
+                <Images className="h-3 w-3 shrink-0 text-signal" aria-hidden="true" />
+                {shotCount} shots
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Bottom status pill (only rendered when data exists) */}
-        {project.status && (
-          <div className="pointer-events-none absolute bottom-3 left-4">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/92 px-2.5 py-1 font-mono text-[10px] font-medium text-ink backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-              {project.status}
-            </span>
-          </div>
-        )}
+        {/* Full uncropped screenshot frame */}
+        <div className="relative w-full overflow-hidden bg-paper-alt">
+          {cover ? (
+            <MediaWithSkeleton
+              src={cover.src}
+              alt={cover.alt}
+              wrapperClassName="aspect-[16/10] w-full !bg-paper-alt p-2 sm:p-2.5"
+              className="h-full w-full rounded-md object-contain object-center transition-opacity duration-300 group-hover:opacity-95"
+              fallback={<ProjectSchematic variant={project.visualVariant} />}
+            />
+          ) : (
+            <ProjectSchematic variant={project.visualVariant} />
+          )}
+        </div>
       </div>
 
       {/* Body */}

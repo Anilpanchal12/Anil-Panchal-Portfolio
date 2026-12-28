@@ -1,14 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ExternalLink, Github, X } from 'lucide-react';
-import MediaWithSkeleton from './MediaWithSkeleton';
+import ProjectGallery from './ProjectGallery';
 import TechIcon from './TechIcon';
 
 export default function ProjectModal({ project, onClose }) {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   useEffect(() => {
     if (!project) return undefined;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !lightboxOpen) onClose();
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -17,7 +19,7 @@ export default function ProjectModal({ project, onClose }) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, lightboxOpen]);
 
   return (
     <AnimatePresence>
@@ -75,15 +77,7 @@ export default function ProjectModal({ project, onClose }) {
               )}
             </div>
 
-            {project.image && (
-              <div className="mt-6 overflow-hidden rounded-xl border border-line">
-                <MediaWithSkeleton
-                  src={project.image}
-                  alt={project.title}
-                  wrapperClassName="max-h-72 w-full"
-                />
-              </div>
-            )}
+            <ProjectGallery project={project} onLightboxChange={setLightboxOpen} />
 
             <p className="mt-5 text-sm leading-relaxed text-ink/90 sm:text-base">
               {project.description}
