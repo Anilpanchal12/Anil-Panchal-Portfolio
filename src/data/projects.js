@@ -32,7 +32,7 @@ import hostel06 from '../assets/images/projects/campusstay/hostel06.png';
 import hostel07 from '../assets/images/projects/campusstay/Hostel07.png';
 import hostel08 from '../assets/images/projects/campusstay/Hostel08.png';
 
-const env = import.meta.env || {};
+const cleanUrl = (value) => (typeof value === 'string' ? value.trim() : '');
 
 export const projects = [
   {
@@ -71,8 +71,8 @@ export const projects = [
     imageAlt: 'Second-Hand Car Price Predictor preview',
     imageCaption: '',
     screenshots: [car02, car03, car04],
-    githubUrl: (env.VITE_CAR_PREDICTOR_REPO || '').trim(),
-    demoUrl: (env.VITE_CAR_PREDICTOR_DEMO || '').trim(),
+    githubUrl: cleanUrl(import.meta.env.VITE_CAR_PREDICTOR_REPO),
+    demoUrl: cleanUrl(import.meta.env.VITE_CAR_PREDICTOR_DEMO),
   },
   {
     id: 'foodexpress',
@@ -110,7 +110,7 @@ export const projects = [
     imageCaption: '',
     screenshots: [foodexpress02, foodexpress03, foodexpress04],
     githubUrl: ('https://github.com/Anilpanchal12/foodexpress').trim(),
-    demoUrl: (env.VITE_FOODEXPRESS_DEMO || '').trim(),
+    demoUrl: cleanUrl(import.meta.env.VITE_FOODEXPRESS_DEMO),
   },
   {
     id: 'campusstay',
@@ -148,6 +148,6 @@ export const projects = [
     imageCaption: '',
     screenshots: [hostel02, hostel03, hostel04, hostel05, hostel06, hostel07, hostel08],
     githubUrl: ('https://github.com/Anilpanchal12/CampusStay').trim(),
-    demoUrl: (env.VITE_CAMPUSSTAY_DEMO || '').trim(),
+    demoUrl: cleanUrl(import.meta.env.VITE_CAMPUSSTAY_DEMO),
   },
 ];

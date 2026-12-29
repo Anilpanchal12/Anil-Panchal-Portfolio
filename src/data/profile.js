@@ -18,7 +18,7 @@ export const profile = {
     'Aspiring data scientist who enjoys turning messy data into clear answers. I work with Python, SQL, Excel, and Power BI to clean, explore, and visualize data, and I like building dashboards that help people make better decisions. I am looking for a role where I can take on real business problems, learn from an experienced team, and keep growing my skills.',
   // Optional: set to an imported asset or /images/portrait.jpg to display a portrait
   avatar: '',
-  resumeUrl: '/Anil_Panchal_Resume.pdf',
+  resumeUrl: '/Anil_Panchal_Resume_.pdf',
   resumeFileName: 'Anil_Panchal_Resume.pdf',
   heroFacts: [
     { label: 'Education', value: 'B.E. CE', note: 'GTU · 2023–2027' },

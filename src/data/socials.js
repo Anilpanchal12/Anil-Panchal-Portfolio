@@ -4,7 +4,14 @@
  * directly here. Empty URLs gracefully display as configurable placeholders.
  */
 
-const env = import.meta.env || {};
+const cleanUrl = (value) => (typeof value === 'string' ? value.trim() : '');
+
+const LINKEDIN_URL =
+  cleanUrl(import.meta.env.VITE_LINKEDIN_URL) ||
+  'https://www.linkedin.com/in/anil-panchal-4497253b8/';
+const GITHUB_URL =
+  cleanUrl(import.meta.env.VITE_GITHUB_URL) ||
+  'https://github.com/Anilpanchal12';
 
 export const contactInfo = {
   email: 'anilpanchall012@gmail.com',
@@ -25,8 +32,8 @@ export const socials = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'Add LinkedIn URL',
-    url: (env.VITE_LINKEDIN_URL || '').trim(),
+    handle: 'in/anil-panchal-4497253b8',
+    url: LINKEDIN_URL,
     icon: 'linkedin',
     external: true,
     configHint: 'Set VITE_LINKEDIN_URL in .env or src/data/socials.js',
@@ -34,8 +41,8 @@ export const socials = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: 'Add GitHub URL',
-    url: (env.VITE_GITHUB_URL || '').trim(),
+    handle: '@Anilpanchal12',
+    url: GITHUB_URL,
     icon: 'github',
     external: true,
     configHint: 'Set VITE_GITHUB_URL in .env or src/data/socials.js',
