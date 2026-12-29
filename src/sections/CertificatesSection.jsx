@@ -56,7 +56,7 @@ export default function CertificatesSection({ onParticleBurst }) {
         />
 
         {certificates.length > 0 && (
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-3 sm:p-4 theme-surface">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 bg-transparent p-3 sm:p-4">
             <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter certificates">
               {types.map((t) => (
                 <button
@@ -68,7 +68,7 @@ export default function CertificatesSection({ onParticleBurst }) {
                   className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition ${
                     activeType === t
                       ? 'border-signal bg-signal text-accent-contrast'
-                      : 'border-transparent bg-transparent text-stone hover:bg-paper-alt hover:text-ink'
+                      : 'border-transparent bg-transparent text-ink hover:bg-paper-alt hover:text-signal'
                   }`}
                 >
                   {t}

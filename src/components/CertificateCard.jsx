@@ -15,12 +15,12 @@ export default function CertificateCard({
         selected ? '!border-signal ring-2 ring-signal/25' : ''
       }`}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-line bg-paper-alt/70 px-5 py-3">
+      <div className="flex items-center justify-between gap-3 bg-transparent px-5 py-3">
         <div className="flex items-center gap-2 font-mono text-[11px]">
           {certificate.index && (
             <span className="font-semibold text-cobalt">{certificate.index}</span>
           )}
-          <span className="text-muted">{certificate.type || 'Certificate'}</span>
+          <span className="text-stone">{certificate.type || 'Certificate'}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export default function CertificateCard({
                   ? `Remove ${certificate.title} from stack`
                   : `Select ${certificate.title}`
               }
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium transition ${
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition ${
                 selected
                   ? 'border-signal bg-signal text-accent-contrast'
                   : 'border-line-strong bg-surface text-ink hover:border-signal hover:text-signal'
@@ -63,7 +63,7 @@ export default function CertificateCard({
         <MediaWithSkeleton
           src={certificate.image}
           alt={certificate.title}
-          wrapperClassName="h-44 w-full border-b border-line"
+          wrapperClassName="h-44 w-full rounded-xl"
         />
       )}
 
@@ -75,7 +75,7 @@ export default function CertificateCard({
           {certificate.issuer}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-stone">
           {certificate.date && (
             <span className="inline-flex items-center gap-1.5 text-ink">
               <Calendar className="h-3.5 w-3.5 text-signal" />
@@ -102,8 +102,8 @@ export default function CertificateCard({
         )}
 
         <div className="mt-auto pt-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-            <span className="font-mono text-[11px] text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
+            <span className="font-mono text-[11px] font-medium text-stone">
               {certificate.credentialId ? `ID · ${certificate.credentialId}` : 'Verified Record'}
             </span>
             {certificate.credentialUrl && (

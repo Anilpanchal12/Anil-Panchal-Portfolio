@@ -63,7 +63,7 @@ export default function ProjectsSection() {
         />
 
         {/* Filter, Search & Layout Controls */}
-        <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface p-3 sm:p-4 lg:flex-row lg:items-center theme-surface">
+        <div className="mb-8 flex flex-col justify-between gap-4 bg-transparent p-3 sm:p-4 lg:flex-row lg:items-center">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter projects">
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
@@ -77,7 +77,7 @@ export default function ProjectsSection() {
                   className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition ${
                     isActive
                       ? 'border-signal bg-signal text-accent-contrast'
-                      : 'border-transparent bg-transparent text-stone hover:bg-paper-alt hover:text-ink'
+                      : 'border-transparent bg-transparent text-ink hover:bg-paper-alt hover:text-signal'
                   }`}
                 >
                   {cat}
@@ -90,7 +90,7 @@ export default function ProjectsSection() {
             <div className="relative flex-1 sm:w-64 sm:flex-initial">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone"
               />
               <input
                 type="search"
@@ -98,14 +98,14 @@ export default function ProjectsSection() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search stack or title..."
                 aria-label="Filter projects by stack or keyword"
-                className="w-full rounded-lg border border-line-strong bg-paper py-2 pl-9 pr-8 text-xs text-ink placeholder:text-muted transition focus:border-signal focus:outline-none"
+                className="w-full rounded-lg border border-line-strong bg-paper py-2 pl-9 pr-8 text-xs text-ink placeholder:text-stone transition focus:border-signal focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear project search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted transition hover:text-signal"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone transition hover:text-signal"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

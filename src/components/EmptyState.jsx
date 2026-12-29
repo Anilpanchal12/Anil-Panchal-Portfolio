@@ -12,11 +12,11 @@ export default function EmptyState({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.99 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong bg-surface/70 px-6 py-16 text-center theme-surface"
+      className="flex flex-col items-center justify-center rounded-2xl bg-transparent px-6 py-16 text-center"
     >
       <div
         aria-hidden="true"
-        className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-accent-soft font-mono text-sm font-semibold text-signal"
+        className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft font-mono text-sm font-semibold text-signal"
       >
         {code}
       </div>

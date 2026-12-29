@@ -101,7 +101,7 @@ export default function SwipeDeck({
           <span className="font-mono text-xs font-semibold text-signal">
             {String(index + 1).padStart(2, '0')}
           </span>
-          <span className="font-mono text-xs text-muted">
+          <span className="font-mono text-xs font-medium text-stone">
             / {String(count).padStart(2, '0')}
           </span>
           <div
@@ -120,7 +120,7 @@ export default function SwipeDeck({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden font-mono text-[11px] text-muted sm:inline">
+          <span className="hidden font-mono text-[11px] text-stone sm:inline">
             Swipe or arrow keys
           </span>
           <button

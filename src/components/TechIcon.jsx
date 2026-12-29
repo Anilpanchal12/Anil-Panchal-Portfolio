@@ -7,19 +7,19 @@ const SIZE_MAP = {
     wrapper: 'w-14 gap-1.5',
     box: 'h-9 w-9 p-1.5 rounded-lg',
     icon: 'h-5 w-5',
-    label: 'text-[10px] leading-tight',
+    label: 'text-[11px] leading-tight',
   },
   md: {
     wrapper: 'w-[5.25rem] gap-1.5',
     box: 'h-11 w-11 p-2 rounded-xl',
     icon: 'h-6 w-6',
-    label: 'text-[10.5px] leading-tight',
+    label: 'text-[11px] leading-tight',
   },
   lg: {
     wrapper: 'w-24 gap-2',
     box: 'h-12 w-12 p-2 rounded-xl sm:h-14 sm:w-14 sm:p-2.5',
     icon: 'h-7 w-7 sm:h-8 sm:w-8',
-    label: 'text-[11px] leading-snug',
+    label: 'text-xs leading-snug',
   },
 };
 
@@ -50,10 +50,10 @@ export default function TechIcon({
       <span
         style={
           isDark && needsLightBacking
-            ? { backgroundColor: '#F3F5F7', borderColor: '#AEBCCB' }
+            ? { backgroundColor: '#F3F5F7' }
             : undefined
         }
-        className={`flex items-center justify-center border border-line bg-paper transition-all duration-200 group-hover/tech:-translate-y-0.5 group-hover/tech:border-signal/65 group-hover/tech:shadow-sm group-focus-visible/tech:border-signal group-focus-visible/tech:ring-2 group-focus-visible/tech:ring-signal/35 ${dims.box}`}
+        className={`flex items-center justify-center bg-paper transition-all duration-200 group-hover/tech:-translate-y-0.5 group-focus-visible/tech:ring-2 group-focus-visible/tech:ring-signal/40 ${dims.box}`}
       >
         {src ? (
           <img
@@ -85,7 +85,7 @@ export default function TechIcon({
       {subtitle && (
         <span
           role="tooltip"
-          className="pointer-events-none invisible absolute -top-2 left-1/2 z-30 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-line-strong bg-ink px-2 py-0.5 font-mono text-[10px] font-medium text-paper opacity-0 shadow-studio transition-all duration-150 group-hover/tech:visible group-hover/tech:opacity-100 group-focus-visible/tech:visible group-focus-visible/tech:opacity-100"
+          className="pointer-events-none invisible absolute -top-2 left-1/2 z-30 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-line-strong bg-ink px-2.5 py-1 font-mono text-[11px] font-medium text-paper opacity-0 shadow-studio transition-all duration-150 group-hover/tech:visible group-hover/tech:opacity-100 group-focus-visible/tech:visible group-focus-visible/tech:opacity-100"
         >
           {subtitle}
         </span>

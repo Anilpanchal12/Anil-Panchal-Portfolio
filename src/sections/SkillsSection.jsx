@@ -36,10 +36,10 @@ export default function SkillsSection() {
         {/* Studio Cube + Interactive Filter Bar */}
         <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="studio-card flex flex-col overflow-hidden lg:col-span-4">
-            <div className="flex items-center justify-end border-b border-line bg-paper-alt/70 px-4 py-2.5 font-mono text-[11px] text-muted">
-              <span className="font-medium text-signal">Drag</span>
+            <div className="flex items-center justify-end px-4 py-2.5 font-mono text-[11px] font-medium text-stone">
+              <span className="font-semibold text-signal">Drag</span>
             </div>
-            <div className="flex-1 bg-paper-alt/40">
+            <div className="flex-1 bg-transparent">
               <NeuralIntelligenceCanvas className="h-64 sm:h-72 lg:h-full lg:min-h-[280px]" />
             </div>
           </div>
@@ -72,7 +72,7 @@ export default function SkillsSection() {
                   className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition ${
                     selectedId === 'all'
                       ? 'border-signal bg-signal text-accent-contrast'
-                      : 'border-line-strong bg-paper text-stone hover:border-signal hover:text-signal'
+                      : 'border-line-strong bg-paper text-ink hover:border-signal hover:text-signal'
                   }`}
                 >
                   All ({totalSkillCount})
@@ -87,7 +87,7 @@ export default function SkillsSection() {
                     className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition ${
                       selectedId === cat.id
                         ? 'border-signal bg-signal text-accent-contrast'
-                        : 'border-line-strong bg-paper text-stone hover:border-signal hover:text-signal'
+                        : 'border-line-strong bg-paper text-ink hover:border-signal hover:text-signal'
                     }`}
                   >
                     {cat.title} ({cat.skills?.length || 0})

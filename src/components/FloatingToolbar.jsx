@@ -63,7 +63,7 @@ export default function FloatingToolbar({ activeSectionId = '', scrollProgress =
                 role="menu"
                 aria-label="Jump to section"
               >
-                <div className="mb-1.5 flex items-center justify-between border-b border-line px-2.5 pb-2 font-mono text-[10px] text-muted">
+                <div className="mb-1.5 flex items-center justify-between border-b border-line px-2.5 pb-2 font-mono text-[11px] font-medium text-stone">
                   <span>JUMP TO</span>
                   <span className="font-semibold text-signal">
                     {Math.round(scrollProgress * 100)}%
@@ -84,7 +84,7 @@ export default function FloatingToolbar({ activeSectionId = '', scrollProgress =
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[10px] text-muted">
+                      <span className="font-mono text-[11px] text-stone">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </button>
@@ -94,7 +94,7 @@ export default function FloatingToolbar({ activeSectionId = '', scrollProgress =
             )}
           </AnimatePresence>
 
-          <div className="flex items-center gap-1 rounded-full border border-line-strong bg-surface/95 p-1.5 shadow-studio-hover backdrop-blur-md theme-surface">
+          <div className="flex items-center gap-1 rounded-full border border-line-strong bg-surface p-1.5 shadow-studio-hover theme-surface">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -108,7 +108,7 @@ export default function FloatingToolbar({ activeSectionId = '', scrollProgress =
                 <Compass className="h-3.5 w-3.5 text-signal" />
               )}
               <span className="hidden sm:inline">{activeLabel}</span>
-              <span className="text-[10px] text-muted">
+              <span className="text-[11px] font-medium text-stone">
                 {Math.round(scrollProgress * 100)}%
               </span>
             </button>

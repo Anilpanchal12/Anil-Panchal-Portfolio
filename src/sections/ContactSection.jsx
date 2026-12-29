@@ -31,7 +31,7 @@ export default function ContactSection({ onParticleBurst }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="studio-section studio-section-alt border-b-0"
+      className="studio-section studio-section-alt"
     >
       <div className="studio-container">
         <SectionHeader
@@ -64,9 +64,9 @@ export default function ContactSection({ onParticleBurst }) {
               </p>
 
               {/* Email copy row */}
-              <div className="mt-7 flex items-center justify-between gap-3 rounded-xl border border-line bg-paper p-4">
+              <div className="mt-7 flex items-center justify-between gap-3 bg-transparent py-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
                     Email
                   </p>
                   <a
@@ -98,12 +98,12 @@ export default function ContactSection({ onParticleBurst }) {
               </div>
 
               {contactInfo.location && (
-                <div className="mt-3 flex items-center gap-3 rounded-xl border border-line bg-paper p-4">
+                <div className="mt-3 flex items-center gap-3 bg-transparent py-4">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-signal">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
                       Location
                     </p>
                     <p className="text-sm font-medium text-ink">{contactInfo.location}</p>
@@ -112,8 +112,8 @@ export default function ContactSection({ onParticleBurst }) {
               )}
 
               {/* Social Links */}
-              <div className="mt-6 border-t border-line pt-5">
-                <p className="mb-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+              <div className="mt-6 pt-5">
+                <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
                   Profiles &amp; Links
                 </p>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -132,7 +132,7 @@ export default function ContactSection({ onParticleBurst }) {
                             <Icon className="h-4 w-4 text-signal" />
                             {item.label}
                           </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-stone transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
                         </a>
                       );
                     }
@@ -140,9 +140,9 @@ export default function ContactSection({ onParticleBurst }) {
                       <span
                         key={item.id}
                         title={item.configHint || 'Configure URL in src/data/socials.js'}
-                        className="flex items-center gap-2 rounded-xl border border-dashed border-line-strong px-4 py-3 font-mono text-xs text-muted"
+                        className="flex items-center gap-2 rounded-xl bg-transparent px-4 py-3 font-mono text-xs text-stone"
                       >
-                        <Icon className="h-3.5 w-3.5 opacity-60" />
+                        <Icon className="h-3.5 w-3.5 text-stone" />
                         {item.label} (pending)
                       </span>
                     );

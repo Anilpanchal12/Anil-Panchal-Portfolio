@@ -21,33 +21,9 @@ export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="relative overflow-hidden bg-paper-alt theme-surface">
-      {/* Layered Wave Divider */}
-      <div className="relative -mb-px w-full overflow-hidden leading-none" aria-hidden="true">
-        <svg
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-          className="block h-14 w-full sm:h-20 lg:h-24"
-        >
-          <path
-            d="M0,48 C240,108 480,12 720,56 C960,100 1200,24 1440,60 L1440,120 L0,120 Z"
-            fill="var(--color-accent)"
-            fillOpacity="0.14"
-          />
-          <path
-            d="M0,70 C300,24 620,114 960,62 C1180,28 1320,52 1440,76 L1440,120 L0,120 Z"
-            fill="var(--color-accent-2)"
-            fillOpacity="0.13"
-          />
-          <path
-            d="M0,84 C320,42 740,122 1080,74 C1260,48 1370,66 1440,80 L1440,120 L0,120 Z"
-            fill="var(--color-surface)"
-          />
-        </svg>
-      </div>
-
+    <footer className="relative z-10 overflow-hidden bg-[var(--page-bg)]">
       {/* Main Footer Surface */}
-      <div className="bg-surface theme-surface">
+      <div className="bg-[var(--page-bg)]">
         <div className="studio-container py-12 lg:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
             <div className="md:col-span-5">
@@ -60,14 +36,14 @@ export default function Footer() {
                 {profile.title} · {profile.location}
               </p>
               {profile.footerNote && (
-                <p className="mt-3 font-mono text-[11px] text-muted">
+                <p className="mt-3 font-mono text-[11px] text-stone">
                   {profile.footerNote}
                 </p>
               )}
             </div>
 
             <div className="md:col-span-4">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-stone">
                 Quick Links
               </p>
               <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
@@ -114,7 +90,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-line pt-6 font-mono text-[11px] text-muted sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-2 pt-6 font-mono text-[11px] text-stone sm:flex-row sm:items-center">
             <span>© {new Date().getFullYear()} {profile.fullName}.</span>
             <span>React · Vite · Tailwind · Three.js · Framer Motion · GSAP</span>
           </div>

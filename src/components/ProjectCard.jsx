@@ -106,24 +106,24 @@ export default function ProjectCard({
       className="studio-card group flex h-full flex-col overflow-hidden"
     >
       {/* Showcase Header — full screenshot visible with crisp, opaque badges */}
-      <div className="relative border-b border-line bg-paper-alt theme-surface">
+      <div className="relative overflow-hidden rounded-xl bg-paper-alt theme-surface">
         {/* Top bar: Category badge keeps screenshot headers 100% unobstructed */}
-        <div className="relative z-10 flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
+        <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
             {project.index && <span className="font-semibold text-signal">{project.index}</span>}
             <span>{project.category || 'Project'}</span>
           </span>
 
           <div className="flex items-center gap-2">
             {project.status && (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-surface px-2.5 py-1 font-mono text-[10px] font-medium text-ink shadow-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
                 {project.status}
               </span>
             )}
 
             {shotCount > 1 && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-line-strong bg-surface px-2.5 py-1 font-mono text-[10px] font-medium text-ink shadow-sm">
+              <span className="inline-flex items-center gap-1 rounded-md bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-ink shadow-sm">
                 <Images className="h-3 w-3 shrink-0 text-signal" aria-hidden="true" />
                 {shotCount} shots
               </span>
@@ -131,7 +131,7 @@ export default function ProjectCard({
           </div>
         </div>
 
-        {/* Full uncropped screenshot frame */}
+        {/* Full uncropped screenshot frame (compact, balanced height) */}
         <div className="relative w-full overflow-hidden bg-paper-alt">
           {cover ? (
             <MediaWithSkeleton
@@ -164,7 +164,7 @@ export default function ProjectCard({
         </div>
 
         {project.highlights && project.highlights.length > 0 && (
-          <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm leading-relaxed text-ink/90">
+          <ul className="mt-5 space-y-2 pt-2 text-sm leading-relaxed text-ink">
             {project.highlights.slice(0, 3).map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
@@ -189,7 +189,7 @@ export default function ProjectCard({
 
         {/* Footer actions */}
         <div className="mt-auto pt-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-5">
             <button
               type="button"
               onClick={() => onOpenDetails(project)}

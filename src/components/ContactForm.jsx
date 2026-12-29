@@ -124,7 +124,7 @@ export default function ContactForm({ onSuccessBurst }) {
     const valid = isFieldValid(name);
     const active = focusedField === name;
     return [
-      'w-full rounded-xl border bg-paper px-4 py-3 text-sm text-ink placeholder:text-muted transition-all duration-150 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60',
+      'w-full rounded-xl border bg-paper px-4 py-3 text-sm text-ink placeholder:text-stone transition-all duration-150 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60',
       hasErr
         ? 'border-danger bg-danger-soft/40'
         : active
@@ -148,7 +148,7 @@ export default function ContactForm({ onSuccessBurst }) {
         >
           {label}
         </label>
-        <div className="flex items-center gap-2 font-mono text-[10px]">
+        <div className="flex items-center gap-2 font-mono text-[11px]">
           {extra}
           {valid && (
             <span className="inline-flex items-center gap-1 font-medium text-success">
@@ -166,7 +166,7 @@ export default function ContactForm({ onSuccessBurst }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="studio-card space-y-5 p-6 sm:p-9 lg:p-10">
-      <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs font-medium text-signal">// send_message()</p>
           <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -175,7 +175,7 @@ export default function ContactForm({ onSuccessBurst }) {
         </div>
 
         <div className="w-full sm:w-44">
-          <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted">
+          <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
             <span>Readiness</span>
             <span className={validFieldCount === 4 ? 'font-semibold text-success' : 'text-ink'}>
               {validFieldCount}/4
@@ -278,7 +278,7 @@ export default function ContactForm({ onSuccessBurst }) {
           name="message"
           label="Message"
           extra={
-            <span className={values.message.trim().length >= 15 ? 'text-success' : 'text-muted'}>
+            <span className={values.message.trim().length >= 15 ? 'text-success' : 'text-stone'}>
               {values.message.trim().length}/15 min
             </span>
           }

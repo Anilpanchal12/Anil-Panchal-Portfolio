@@ -79,13 +79,13 @@ export default function ProjectModal({ project, onClose }) {
 
             <ProjectGallery project={project} onLightboxChange={setLightboxOpen} />
 
-            <p className="mt-5 text-sm leading-relaxed text-ink/90 sm:text-base">
+            <p className="mt-5 text-sm leading-relaxed text-ink sm:text-base">
               {project.description}
             </p>
 
             {project.highlights && project.highlights.length > 0 && (
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+                <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-stone">
                   Implementation Notes
                 </h4>
                 <ul className="space-y-2.5">
@@ -101,7 +101,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.architecture && project.architecture.length > 0 && (
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+                <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-stone">
                   System Flow
                 </h4>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -124,7 +124,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.technologies && project.technologies.length > 0 && (
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+                <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-stone">
                   Tech Stack
                 </h4>
                 <ul
@@ -152,7 +152,7 @@ export default function ProjectModal({ project, onClose }) {
                   View Repository
                 </a>
               ) : (
-                <span className="rounded-lg border border-dashed border-line-strong px-3.5 py-2 font-mono text-[11px] text-muted">
+                <span className="rounded-lg border border-dashed border-line-strong px-3.5 py-2 font-mono text-[11px] text-stone">
                   Repository URL configurable in src/data/projects.js or .env
                 </span>
               )}

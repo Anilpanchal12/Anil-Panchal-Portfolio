@@ -42,7 +42,7 @@ export default function SkillsGrid({ categories = [] }) {
             transition={{ duration: 0.42, delay: idx * 0.05 }}
             className="studio-card flex flex-col p-6 sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
+            <div className="flex items-start justify-between gap-4 pb-5">
               <div className="min-w-0">
                 {category.index && (
                   <p className="font-mono text-[11px] font-medium text-cobalt">
@@ -59,7 +59,7 @@ export default function SkillsGrid({ categories = [] }) {
                 )}
               </div>
 
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-accent-soft text-signal">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-signal">
                 <CategoryIcon className="h-5 w-5" />
               </span>
             </div>

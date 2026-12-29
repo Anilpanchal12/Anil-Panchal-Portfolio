@@ -77,7 +77,7 @@ export default function CompareModal({
                   <h4 className="mt-2 font-display text-xl font-bold text-ink">
                     {item.title}
                   </h4>
-                  <p className="mt-1 font-mono text-xs text-muted">
+                  <p className="mt-1 font-mono text-xs text-stone">
                     {type === 'project' ? item.subtitle : `${item.issuer} · ${item.date}`}
                   </p>
                   {item.description && (
@@ -88,12 +88,12 @@ export default function CompareModal({
 
                   {type === 'project' && item.technologies && item.technologies.length > 0 && (
                     <div className="mt-4 border-t border-line pt-4">
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+                      <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
                         Stack ({item.technologies.length})
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {item.technologies.map((tech) => (
-                          <span key={tech} className="studio-tag px-2 py-0.5 font-mono text-[10px]">
+                          <span key={tech} className="studio-tag px-2 py-0.5 font-mono text-[11px]">
                             {tech}
                           </span>
                         ))}
@@ -105,7 +105,7 @@ export default function CompareModal({
                     <div className="mt-4 border-t border-line pt-4">
                       <div className="flex flex-wrap gap-1.5">
                         {item.tags.map((tag) => (
-                          <span key={tag} className="studio-tag px-2 py-0.5 font-mono text-[10px]">
+                          <span key={tag} className="studio-tag px-2 py-0.5 font-mono text-[11px]">
                             {tag}
                           </span>
                         ))}

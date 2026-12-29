@@ -66,7 +66,7 @@ export default function AboutSection() {
                 <MediaWithSkeleton
                   src={profile.avatar}
                   alt={profile.fullName}
-                  wrapperClassName="mb-6 h-24 w-24 rounded-2xl border border-line"
+                  wrapperClassName="mb-6 h-24 w-24 rounded-2xl"
                 />
               )}
 
@@ -79,13 +79,13 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6">
               {profile.careerInterests && profile.careerInterests.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {profile.careerInterests.map((role) => (
                     <span
                       key={role}
-                      className="rounded-full border border-line bg-accent-2-soft px-3 py-1 font-mono text-[11px] font-medium text-cobalt"
+                      className="rounded-full bg-accent-2-soft px-3 py-1 font-mono text-[11px] font-medium text-cobalt"
                     >
                       {role}
                     </span>
@@ -108,10 +108,10 @@ export default function AboutSection() {
 
           {/* Right 3D Developer Illustration (replaces Data Architecture object) */}
           <div className="about-reveal studio-card flex flex-col overflow-hidden lg:col-span-5">
-            <div className="flex items-center justify-end border-b border-line bg-paper-alt/70 px-5 py-3 font-mono text-[11px] text-muted">
-              <span className="font-medium text-signal">Interactive</span>
+            <div className="flex items-center justify-end px-5 py-2 font-mono text-[11px] font-medium text-stone">
+              <span className="font-semibold text-signal">Interactive</span>
             </div>
-            <div className="flex-1 bg-paper-alt/40">
+            <div className="flex-1 bg-transparent">
               <ManWorkingOnLaptopCanvas
                 className="h-72 sm:h-80 lg:h-full lg:min-h-[380px]"
                 camera={ABOUT_DEV_CAMERA}
@@ -141,8 +141,8 @@ export default function AboutSection() {
 
         {/* Working Style Row */}
         {profile.softSkills && profile.softSkills.length > 0 && (
-          <div className="about-reveal mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <p className="shrink-0 font-mono text-xs font-medium text-muted">
+          <div className="about-reveal mt-8 flex flex-col gap-4 bg-transparent p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <p className="shrink-0 font-mono text-xs font-semibold text-ink">
               working_style[]
             </p>
             <div className="flex flex-wrap gap-2">

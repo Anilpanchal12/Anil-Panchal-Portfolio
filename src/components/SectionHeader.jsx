@@ -30,11 +30,7 @@ export default function SectionHeader({
       }`}
     >
       <div className={isCenter ? '' : 'max-w-2xl'}>
-        <div
-          className={`mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs ${
-            isCenter ? '' : ''
-          }`}
-        >
+        <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs font-medium">
           {index && <span className="font-semibold text-cobalt">{index}</span>}
           <span className="text-signal">
             &lt;{tagName} /&gt;
@@ -58,12 +54,12 @@ export default function SectionHeader({
         }`}
       >
         {description && (
-          <p className="text-sm leading-relaxed text-stone sm:text-[15px]">
+          <p className="text-sm font-medium leading-relaxed text-ink sm:text-[15px]">
             {description}
           </p>
         )}
         {meta && (
-          <span className="inline-flex items-center rounded-md border border-line bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-medium text-signal">
+          <span className="inline-flex items-center font-mono text-[11px] font-semibold text-signal">
             {meta}
           </span>
         )}

@@ -5,6 +5,8 @@
 /* Light Theme — Mineral Light (Default) */
 :root,
 :root[data-theme='light'] {
+  --page-bg: #FFFFFF;
+  --page-bg-rgb: 255 255 255;
   --color-bg: #F3F5F7;
   --color-bg-alt: #E8EDF2;
   --color-surface: #FFFFFF;
@@ -42,6 +44,8 @@
 
 /* Dark Theme — Deep Slate Dark */
 :root[data-theme='dark'] {
+  --page-bg: #000000;
+  --page-bg-rgb: 0 0 0;
   --color-bg: #0B1117;
   --color-bg-alt: #111A24;
   --color-surface: #15202B;
@@ -79,7 +83,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-bg);
+    background-color: var(--page-bg);
     color: var(--color-text);
     font-family: 'DM Sans', system-ui, sans-serif;
     scroll-behavior: smooth;
@@ -87,7 +91,7 @@
   }
 
   body {
-    background-color: var(--color-bg);
+    background-color: var(--page-bg);
     color: var(--color-text);
     min-height: 100vh;
     overflow-x: clip;
@@ -113,6 +117,10 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 }
 
@@ -182,25 +190,35 @@ html.theme-view-transition::view-transition-new(root) {
   }
 
   .studio-section-alt {
-    background-color: var(--color-bg-alt);
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
+    background-color: transparent;
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  /* Multi-stop eased fade blending the Hero wave seamlessly into --page-bg */
+  .hero-bottom-fade {
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--page-bg-rgb) / 0) 0%,
+      rgb(var(--page-bg-rgb) / 0.08) 18%,
+      rgb(var(--page-bg-rgb) / 0.24) 36%,
+      rgb(var(--page-bg-rgb) / 0.48) 54%,
+      rgb(var(--page-bg-rgb) / 0.74) 72%,
+      rgb(var(--page-bg-rgb) / 0.92) 86%,
+      rgb(var(--page-bg-rgb) / 1) 100%
+    );
   }
 
   .studio-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    box-shadow: 0 12px 32px -22px rgb(var(--color-text-rgb) / 0.14);
-    transition:
-      border-color 220ms ease,
-      background-color 240ms ease,
-      box-shadow 220ms ease;
+    background-color: transparent;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
   }
 
   .studio-card:hover {
-    border-color: var(--color-border-strong);
-    box-shadow: 0 24px 50px -24px rgb(var(--color-text-rgb) / 0.18);
+    border-color: transparent;
+    box-shadow: none;
   }
 
   .studio-card-elevated {
@@ -246,11 +264,11 @@ html.theme-view-transition::view-transition-new(root) {
   }
 
   .studio-tag {
-    border: 1px solid var(--color-border);
-    background-color: var(--color-bg);
-    color: var(--color-secondary);
+    border: 0;
+    background-color: rgb(var(--color-text-rgb) / 0.06);
+    color: var(--color-text);
     border-radius: 8px;
-    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   .studio-dot-grid {
@@ -277,7 +295,7 @@ html.theme-view-transition::view-transition-new(root) {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg);
+  background: var(--page-bg);
 }
 
 ::-webkit-scrollbar-thumb {

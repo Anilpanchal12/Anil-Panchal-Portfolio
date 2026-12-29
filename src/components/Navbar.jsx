@@ -6,7 +6,7 @@ import { profile } from '../data/profile';
 import { siteConfig } from '../config/site';
 import ThemeToggle from './ThemeToggle';
 
-export default function Navbar({ activeSectionId = '', scrollProgress = 0 }) {
+export default function Navbar({ activeSectionId = '', scrollProgress = 0, onSelectSection }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -34,6 +34,7 @@ export default function Navbar({ activeSectionId = '', scrollProgress = 0 }) {
   const handleNav = (e, id) => {
     e.preventDefault();
     setMenuOpen(false);
+    onSelectSection?.(id);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -49,8 +50,8 @@ export default function Navbar({ activeSectionId = '', scrollProgress = 0 }) {
           aria-label="Primary navigation"
           className={`relative flex h-14 items-center justify-between gap-4 rounded-2xl border px-4 transition-all duration-200 sm:px-5 ${
             scrolled
-              ? 'border-line-strong bg-surface/92 shadow-studio backdrop-blur-md'
-              : 'border-line/70 bg-surface/75 backdrop-blur-sm'
+              ? 'border-line-strong bg-paper/95 shadow-studio backdrop-blur-md'
+              : 'border-line bg-paper/85 backdrop-blur-sm'
           }`}
         >
           {/* Brand */}
@@ -85,7 +86,7 @@ export default function Navbar({ activeSectionId = '', scrollProgress = 0 }) {
                     {isActive && (
                       <motion.span
                         layoutId="navPillActive"
-                        transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                        transition={{ type: 'spring', stiffness: 620, damping: 42 }}
                         className="absolute inset-0 -z-10 rounded-lg bg-accent-soft"
                         aria-hidden="true"
                       />
@@ -163,12 +164,12 @@ export default function Navbar({ activeSectionId = '', scrollProgress = 0 }) {
                       }`}
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-mono text-[11px] text-muted">
+                        <span className="font-mono text-[11px] font-medium text-stone">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <span>{item.label}</span>
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-muted" />
+                      <ArrowUpRight className="h-4 w-4 text-stone" />
                     </a>
                   );
                 })}

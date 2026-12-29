@@ -43,7 +43,7 @@ export function getProjectMedia(project) {
 
 function MissingImageNotice({ title }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-paper-alt p-6 text-center text-muted theme-surface">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-paper-alt p-6 text-center text-stone theme-surface">
       <ImageOff className="h-6 w-6 opacity-60" aria-hidden="true" />
       <p className="font-mono text-[11px]">Could not load image for {title}</p>
     </div>
@@ -138,7 +138,7 @@ export default function ProjectGallery({
         {/* Top-right expand button & slide counter (solid opaque surfaces, zero blur) */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 p-3">
           {count > 1 ? (
-            <span className="rounded-full border border-line-strong bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink shadow-sm">
+            <span className="rounded-full border border-line-strong bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink shadow-sm">
               {activeIndex + 1} / {count}
             </span>
           ) : (

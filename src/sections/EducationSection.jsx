@@ -27,13 +27,13 @@ export default function EducationSection() {
               className="studio-card grid grid-cols-1 overflow-hidden lg:grid-cols-12"
             >
               {edu.scoreValue && (
-                <div className="flex flex-col justify-between border-b border-line bg-gradient-to-br from-accent-soft/85 via-surface to-accent-2-soft/55 p-8 sm:p-10 lg:col-span-4 lg:border-b-0 lg:border-r theme-surface">
+                <div className="flex flex-col justify-between bg-transparent p-8 sm:p-10 lg:col-span-4">
                   <div className="flex w-full items-center justify-between">
-                    <span className="font-mono text-xs font-medium text-signal">
+                    <span className="font-mono text-xs font-semibold text-signal">
                       {edu.index ? `${edu.index} · ` : ''}
                       {edu.scoreLabel || 'Score'}
                     </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-signal shadow-sm">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-signal">
                       <GraduationCap className="h-5 w-5" />
                     </span>
                   </div>
@@ -42,13 +42,13 @@ export default function EducationSection() {
                     <p className="studio-gradient-text font-display text-6xl font-extrabold leading-none tracking-[-0.04em] sm:text-7xl">
                       {edu.scoreValue}
                     </p>
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-stone">
+                    <p className="mt-2 font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
                       Cumulative Grade Point Average
                     </p>
                   </div>
 
                   {edu.period && (
-                    <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink">
+                    <span className="inline-flex w-fit items-center gap-2 font-mono text-xs font-medium text-ink">
                       <Calendar className="h-3.5 w-3.5 text-signal" />
                       {edu.period}
                     </span>
@@ -61,12 +61,12 @@ export default function EducationSection() {
               >
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                   {edu.university && (
-                    <span className="rounded-md border border-line bg-paper px-2.5 py-1 font-medium text-ink">
+                    <span className="font-semibold text-ink">
                       {edu.university}
                     </span>
                   )}
                   {edu.location && (
-                    <span className="inline-flex items-center gap-1 text-muted">
+                    <span className="inline-flex items-center gap-1 text-stone">
                       <MapPin className="h-3.5 w-3.5 text-cobalt" />
                       {edu.location}
                     </span>
@@ -76,12 +76,12 @@ export default function EducationSection() {
                 <h3 className="mt-5 font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-3xl lg:text-4xl">
                   {edu.degree}
                 </h3>
-                <p className="mt-2 text-base font-medium text-ink/90 sm:text-lg">
+                <p className="mt-2 text-base font-medium text-ink sm:text-lg">
                   {edu.institution}
                 </p>
 
                 {edu.details && edu.details.length > 0 && (
-                  <ul className="mt-7 grid gap-3 border-t border-line pt-6 text-sm leading-relaxed text-stone sm:grid-cols-2">
+                  <ul className="mt-7 grid gap-3 pt-6 text-sm leading-relaxed text-stone sm:grid-cols-2">
                     {edu.details.map((line, i) => (
                       <li key={i} className="flex items-start gap-3">
                         <span

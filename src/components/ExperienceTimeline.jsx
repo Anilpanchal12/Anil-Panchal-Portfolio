@@ -60,13 +60,13 @@ export default function ExperienceTimeline({ items = [] }) {
         >
           <span
             aria-hidden="true"
-            className="absolute left-0 top-7 hidden h-10 w-10 items-center justify-center rounded-xl border border-signal/40 bg-surface text-signal shadow-studio md:flex theme-surface"
+            className="absolute left-0 top-7 hidden h-10 w-10 items-center justify-center rounded-xl bg-surface text-signal shadow-sm md:flex theme-surface"
           >
             <Briefcase className="h-4 w-4" />
           </span>
 
           <div className="studio-card grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
-            <div className="flex flex-col justify-between border-b border-line pb-5 lg:col-span-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
+            <div className="flex flex-col justify-between pb-5 lg:col-span-4 lg:pb-0 lg:pr-8">
               <div>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
                   {item.index && <span className="font-semibold text-cobalt">{item.index}</span>}
@@ -82,7 +82,7 @@ export default function ExperienceTimeline({ items = [] }) {
                   </p>
                 )}
                 {item.duration && (
-                  <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+                  <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-stone">
                     <Calendar className="h-3.5 w-3.5 text-signal" />
                     {item.duration}
                   </p>
@@ -90,7 +90,7 @@ export default function ExperienceTimeline({ items = [] }) {
               </div>
 
               {item.location && (
-                <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+                <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-stone">
                   <MapPin className="h-3.5 w-3.5 text-signal" />
                   {item.location}
                 </p>
@@ -112,7 +112,7 @@ export default function ExperienceTimeline({ items = [] }) {
               )}
 
               {item.highlights && item.highlights.length > 0 && (
-                <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm text-ink">
+                <ul className="mt-5 space-y-2 pt-4 text-sm text-ink">
                   {item.highlights.map((point, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />

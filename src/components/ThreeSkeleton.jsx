@@ -47,7 +47,7 @@ export default function ThreeSkeleton({
       )}
 
       <div className="mt-6 flex w-full max-w-[200px] flex-col items-center gap-2">
-        <span className="font-mono text-[11px] text-muted">
+        <span className="font-mono text-[11px] font-medium text-stone">
           {showMeter ? `${label} · ${clamped}%` : label}
         </span>
         {showMeter && (
