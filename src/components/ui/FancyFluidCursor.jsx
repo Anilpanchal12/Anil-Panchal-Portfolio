@@ -48,9 +48,69 @@ function detectTouchOnlyDevice() {
 const INTERACTIVE_SELECTOR =
   'a, button, input, textarea, select, label, [role="button"], [role="tab"], [contenteditable="true"]';
 
-const MAX_TRAIL_POINTS = 28;
-const MAX_WISPS = 120;
-const MAX_RIPPLES = 8;
+const MAX_TRAIL_POINTS = 25;
+const MAX_WISPS = 102;
+const MAX_RIPPLES = 7;
+
+// Fine-tuned ~15-20% softer opacity & ~10-15% smaller spread than the original version
+const CURSOR_CONFIG = {
+  colorNeutralMix: 0.06,
+  followSmoothing: 0.26,
+  wisp: {
+    baseRadius: 21,
+    speedRadiusBoost: 30,
+    spreadMin: 1.53,
+    spreadSpeedBoost: 0.56,
+    velocityDrift: 0.14,
+    swirlStrength: 1.75,
+    drag: 0.93,
+    stretchBoost: 0.56,
+    baseDecay: 0.019,
+    slowDecayExtra: 0.0065,
+    decayJitter: 0.005,
+    baseAlpha: 0.2,
+    speedAlphaBoost: 0.13,
+    alphaCap: 0.35,
+    darkGain: 1.08,
+    lightGain: 0.86,
+    maxSpawnSteps: 3,
+    spawnStepDist: 14,
+    hoverRadiusScale: 0.72,
+    hoverAlphaScale: 0.62,
+  },
+  ribbon: {
+    decay: 0.05,
+    darkAlpha: 0.35,
+    lightAlpha: 0.28,
+    minWidth: 1.8,
+    darkMaxWidth: 12,
+    lightMaxWidth: 9.5,
+  },
+  ripple: {
+    decay: 0.032,
+    startRadius: 9,
+    endRadius: 63,
+    darkAlpha: 0.43,
+    lightAlpha: 0.35,
+    splashCount: 4,
+    splashSpeed: 14,
+    splashRadiusScale: 0.92,
+    splashAlphaScale: 0.8,
+  },
+  ring: {
+    idleRadius: 13.5,
+    hoverRadius: 18.5,
+    darkIdleAlpha: 0.37,
+    darkHoverAlpha: 0.51,
+    lightIdleAlpha: 0.3,
+    lightHoverAlpha: 0.43,
+    idleStroke: 1.2,
+    hoverStroke: 1.6,
+    haloScale: 1.32,
+    darkHaloAlpha: 0.2,
+    lightHaloAlpha: 0.13,
+  },
+};
 
 /**
  * Theme-aware fluid cursor overlay built on HTML5 2D Canvas.
@@ -147,41 +207,47 @@ export default function FancyFluidCursor({ className = '' }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const nextFluidColor = (phaseStep = 0.055) => {
+    const nextFluidColor = (phaseStep = 0.04) => {
       pointer.colorPhase += phaseStep;
       const blend = 0.5 + 0.5 * Math.sin(pointer.colorPhase);
-      const { accent, accent2 } = themeRef.current;
-      return lerpRgb(accent, accent2, blend);
+      const { accent, accent2, text } = themeRef.current;
+      const mixed = lerpRgb(accent, accent2, blend);
+      // Soften saturation/brightness subtly toward the theme neutral tone
+      return lerpRgb(mixed, text, CURSOR_CONFIG.colorNeutralMix);
     };
 
     const spawnWisp = (x, y, vx, vy, radiusScale = 1, alphaScale = 1) => {
+      const cfg = CURSOR_CONFIG.wisp;
       const sx = safeNumber(x, -200);
       const sy = safeNumber(y, -200);
       const svx = safeNumber(vx, 0);
       const svy = safeNumber(vy, 0);
       const speed = Math.hypot(svx, svy);
-      const speedFactor = clamp01(speed / 24);
+      const speedFactor = clamp01(speed / 28);
 
       const perpX = speed > 0.05 ? -svy / speed : Math.cos(pointer.colorPhase * 2.3);
       const perpY = speed > 0.05 ? svx / speed : Math.sin(pointer.colorPhase * 2.3);
-      const swirl = (Math.random() - 0.5) * 2.1;
+      const swirl = (Math.random() - 0.5) * cfg.swirlStrength;
 
-      const rgb = nextFluidColor(0.05 + speedFactor * 0.035);
-      const baseRadius = Math.max(1, (24 + speedFactor * 34) * safeNumber(radiusScale, 1));
+      const rgb = nextFluidColor(0.05 + speedFactor * 0.032);
+      const baseRadius = Math.max(
+        1,
+        (cfg.baseRadius + speedFactor * cfg.speedRadiusBoost) * safeNumber(radiusScale, 1)
+      );
 
       wisps.push({
         x: sx,
         y: sy,
-        vx: svx * 0.16 + perpX * swirl,
-        vy: svy * 0.16 + perpY * swirl,
+        vx: svx * cfg.velocityDrift + perpX * swirl,
+        vy: svy * cfg.velocityDrift + perpY * swirl,
         radius: baseRadius,
-        maxRadius: baseRadius * (1.7 + speedFactor * 0.65),
+        maxRadius: baseRadius * (cfg.spreadMin + speedFactor * cfg.spreadSpeedBoost),
         life: 1,
-        decay: 0.017 + (1 - speedFactor) * 0.006 + Math.random() * 0.005,
-        alpha: (0.24 + speedFactor * 0.16) * safeNumber(alphaScale, 1),
+        decay: cfg.baseDecay + (1 - speedFactor) * cfg.slowDecayExtra + Math.random() * cfg.decayJitter,
+        alpha: (cfg.baseAlpha + speedFactor * cfg.speedAlphaBoost) * safeNumber(alphaScale, 1),
         rgb,
         angle: speed > 0.05 ? Math.atan2(svy, svx) : pointer.colorPhase,
-        stretch: Math.max(1, 1 + speedFactor * 0.65),
+        stretch: Math.max(1, 1 + speedFactor * cfg.stretchBoost),
       });
 
       if (wisps.length > MAX_WISPS) {
@@ -206,7 +272,7 @@ export default function FancyFluidCursor({ className = '' }) {
       const { isDark: dark, accent, text } = themeRef.current;
 
       if (pointer.active) {
-        const follow = clamp01(1 - Math.pow(1 - 0.28, dt));
+        const follow = clamp01(1 - Math.pow(1 - CURSOR_CONFIG.followSmoothing, dt));
         pointer.smoothX = safeNumber(
           pointer.smoothX + (pointer.x - pointer.smoothX) * follow,
           pointer.x
@@ -217,16 +283,17 @@ export default function FancyFluidCursor({ className = '' }) {
         );
       }
 
+      const wCfg = CURSOR_CONFIG.wisp;
       // 1. Update & render soft fluid smoke/ink wisps
       for (let i = wisps.length - 1; i >= 0; i -= 1) {
         const w = wisps[i];
-        w.life = clamp01(w.life - safeNumber(w.decay, 0.02) * dt);
+        w.life = clamp01(w.life - safeNumber(w.decay, wCfg.baseDecay) * dt);
         if (w.life <= 0.01) {
           wisps.splice(i, 1);
           continue;
         }
 
-        const drag = Math.pow(0.935, dt);
+        const drag = Math.pow(wCfg.drag, dt);
         w.vx = safeNumber(w.vx * drag, 0);
         w.vy = safeNumber(w.vy * drag, 0);
         w.x = safeNumber(w.x + w.vx * dt, pointer.x);
@@ -238,10 +305,10 @@ export default function FancyFluidCursor({ className = '' }) {
           0.5,
           safeNumber(lerp(w.radius, w.maxRadius, Math.pow(progress, 0.72)), w.radius)
         );
-        const modeGain = dark ? 1.15 : 0.92;
+        const modeGain = dark ? wCfg.darkGain : wCfg.lightGain;
         const easedAlpha = Math.max(
           0,
-          Math.min(0.42, safeNumber(w.alpha * Math.pow(w.life, 1.35) * modeGain, 0))
+          Math.min(wCfg.alphaCap, safeNumber(w.alpha * Math.pow(w.life, 1.38) * modeGain, 0))
         );
 
         ctx.save();
@@ -253,7 +320,7 @@ export default function FancyFluidCursor({ className = '' }) {
         grad.addColorStop(0, `rgba(${w.rgb.r}, ${w.rgb.g}, ${w.rgb.b}, ${easedAlpha.toFixed(4)})`);
         grad.addColorStop(
           0.45,
-          `rgba(${w.rgb.r}, ${w.rgb.g}, ${w.rgb.b}, ${(easedAlpha * 0.5).toFixed(4)})`
+          `rgba(${w.rgb.r}, ${w.rgb.g}, ${w.rgb.b}, ${(easedAlpha * 0.48).toFixed(4)})`
         );
         grad.addColorStop(1, `rgba(${w.rgb.r}, ${w.rgb.g}, ${w.rgb.b}, 0)`);
 
@@ -264,9 +331,10 @@ export default function FancyFluidCursor({ className = '' }) {
         ctx.restore();
       }
 
+      const tCfg = CURSOR_CONFIG.ribbon;
       // 2. Smooth tapered liquid ribbon connecting recent pointer positions
       for (let i = trail.length - 1; i >= 0; i -= 1) {
-        trail[i].life = clamp01(trail[i].life - 0.045 * dt);
+        trail[i].life = clamp01(trail[i].life - tCfg.decay * dt);
         if (trail[i].life <= 0.01) {
           trail.splice(i, 1);
         }
@@ -280,8 +348,12 @@ export default function FancyFluidCursor({ className = '' }) {
           const prev = trail[i - 1];
           const curr = trail[i];
           const life = clamp01(Math.min(prev.life, curr.life));
-          const ribbonAlpha = life * (dark ? 0.42 : 0.34);
-          const ribbonWidth = lerp(2, dark ? 14 : 11, life);
+          const ribbonAlpha = life * (dark ? tCfg.darkAlpha : tCfg.lightAlpha);
+          const ribbonWidth = lerp(
+            tCfg.minWidth,
+            dark ? tCfg.darkMaxWidth : tCfg.lightMaxWidth,
+            life
+          );
 
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);
@@ -292,43 +364,54 @@ export default function FancyFluidCursor({ className = '' }) {
         }
       }
 
-      // 3. Click ripple rings
+      const rCfg = CURSOR_CONFIG.ripple;
+      // 3. Soft click ripple rings
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const r = ripples[i];
-        r.life = clamp01(r.life - 0.03 * dt);
+        r.life = clamp01(r.life - rCfg.decay * dt);
         if (r.life <= 0.01) {
           ripples.splice(i, 1);
           continue;
         }
         const progress = clamp01(1 - r.life);
-        const radius = Math.max(1, lerp(10, 72, 1 - Math.pow(1 - progress, 3)));
-        const alpha = r.life * (dark ? 0.52 : 0.42);
+        const radius = Math.max(
+          1,
+          lerp(rCfg.startRadius, rCfg.endRadius, 1 - Math.pow(1 - progress, 3))
+        );
+        const alpha = r.life * (dark ? rCfg.darkAlpha : rCfg.lightAlpha);
 
         ctx.beginPath();
         ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${r.rgb.r}, ${r.rgb.g}, ${r.rgb.b}, ${alpha.toFixed(4)})`;
-        ctx.lineWidth = Math.max(0.9, 2.4 * r.life);
+        ctx.lineWidth = Math.max(0.85, 2.1 * r.life);
         ctx.stroke();
       }
 
-      // 4. Crisp leading aura ring + subtle core sheen tracking the native pointer
+      const gCfg = CURSOR_CONFIG.ring;
+      // 4. Restrained leading aura ring + soft core sheen tracking the native pointer
       if (pointer.active && !pointer.inTextField) {
         const hx = safeNumber(pointer.smoothX, pointer.x);
         const hy = safeNumber(pointer.smoothY, pointer.y);
-        const ringRadius = pointer.hoveringInteractive ? 21 : 15;
-        const ringAlpha = pointer.hoveringInteractive ? (dark ? 0.62 : 0.52) : (dark ? 0.45 : 0.36);
+        const ringRadius = pointer.hoveringInteractive ? gCfg.hoverRadius : gCfg.idleRadius;
+        const ringAlpha = pointer.hoveringInteractive
+          ? dark
+            ? gCfg.darkHoverAlpha
+            : gCfg.lightHoverAlpha
+          : dark
+            ? gCfg.darkIdleAlpha
+            : gCfg.lightIdleAlpha;
         const coreColor = pointer.hoveringInteractive ? accent : text;
-        const haloRadius = Math.max(1, ringRadius * 1.4);
+        const haloRadius = Math.max(1, ringRadius * gCfg.haloScale);
 
         ctx.beginPath();
         ctx.arc(hx, hy, ringRadius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${coreColor.r}, ${coreColor.g}, ${coreColor.b}, ${ringAlpha})`;
-        ctx.lineWidth = pointer.hoveringInteractive ? 1.8 : 1.3;
+        ctx.lineWidth = pointer.hoveringInteractive ? gCfg.hoverStroke : gCfg.idleStroke;
         ctx.stroke();
 
-        // Soft glowing fluid droplet at the smooth pointer position
+        // Subtle ambient halo at the smooth pointer position
         const halo = ctx.createRadialGradient(hx, hy, 0, hx, hy, haloRadius);
-        const haloAlpha = dark ? 0.24 : 0.16;
+        const haloAlpha = dark ? gCfg.darkHaloAlpha : gCfg.lightHaloAlpha;
         halo.addColorStop(0, `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${haloAlpha})`);
         halo.addColorStop(1, `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0)`);
         ctx.fillStyle = halo;
@@ -390,9 +473,10 @@ export default function FancyFluidCursor({ className = '' }) {
         }
 
         const dist = Math.hypot(dx, dy);
-        const steps = Math.min(4, Math.max(1, Math.floor(dist / 12)));
-        const radiusScale = pointer.hoveringInteractive ? 0.72 : 1;
-        const alphaScale = pointer.hoveringInteractive ? 0.65 : 1;
+        const wCfg = CURSOR_CONFIG.wisp;
+        const steps = Math.min(wCfg.maxSpawnSteps, Math.max(1, Math.floor(dist / wCfg.spawnStepDist)));
+        const radiusScale = pointer.hoveringInteractive ? wCfg.hoverRadiusScale : 1;
+        const alphaScale = pointer.hoveringInteractive ? wCfg.hoverAlphaScale : 1;
 
         for (let s = 1; s <= steps; s += 1) {
           const ratio = s / steps;
@@ -425,26 +509,27 @@ export default function FancyFluidCursor({ className = '' }) {
         return;
       }
 
-      const { accent } = themeRef.current;
+      const { accent, text } = themeRef.current;
+      const rCfg = CURSOR_CONFIG.ripple;
       ripples.push({
         x: e.clientX,
         y: e.clientY,
         life: 1,
-        rgb: { ...accent },
+        rgb: lerpRgb(accent, text, CURSOR_CONFIG.colorNeutralMix),
       });
       if (ripples.length > MAX_RIPPLES) {
         ripples.splice(0, ripples.length - MAX_RIPPLES);
       }
 
-      for (let i = 0; i < 4; i += 1) {
-        const a = (Math.PI * 2 * i) / 4 + Math.random() * 0.5;
+      for (let i = 0; i < rCfg.splashCount; i += 1) {
+        const a = (Math.PI * 2 * i) / rCfg.splashCount + Math.random() * 0.5;
         spawnWisp(
           e.clientX,
           e.clientY,
-          Math.cos(a) * 16,
-          Math.sin(a) * 16,
-          1.05,
-          0.95
+          Math.cos(a) * rCfg.splashSpeed,
+          Math.sin(a) * rCfg.splashSpeed,
+          rCfg.splashRadiusScale,
+          rCfg.splashAlphaScale
         );
       }
       ensureLoop();
