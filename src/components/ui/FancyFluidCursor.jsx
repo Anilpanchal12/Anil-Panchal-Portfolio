@@ -55,7 +55,6 @@ const MAX_RIPPLES = 7;
 // Fine-tuned ~15-20% softer opacity & ~10-15% smaller spread than the original version
 const CURSOR_CONFIG = {
   colorNeutralMix: 0.06,
-  followSmoothing: 0.26,
   wisp: {
     baseRadius: 21,
     speedRadiusBoost: 30,
@@ -97,26 +96,13 @@ const CURSOR_CONFIG = {
     splashRadiusScale: 0.92,
     splashAlphaScale: 0.8,
   },
-  ring: {
-    idleRadius: 13.5,
-    hoverRadius: 18.5,
-    darkIdleAlpha: 0.37,
-    darkHoverAlpha: 0.51,
-    lightIdleAlpha: 0.3,
-    lightHoverAlpha: 0.43,
-    idleStroke: 1.2,
-    hoverStroke: 1.6,
-    haloScale: 1.32,
-    darkHaloAlpha: 0.2,
-    lightHaloAlpha: 0.13,
-  },
 };
 
 /**
  * Theme-aware fluid cursor overlay built on HTML5 2D Canvas.
  * - Avoids adding a 5th WebGL context alongside the Hero wave and 3 Three.js scenes.
  * - Layers a tapered silky liquid ribbon, drifting curl-velocity ink wisps,
- *   soft click ripples, and a crisp tracking aura ring around the native cursor.
+ *   and soft click ripples around the native cursor.
  * - Automatically adapts to Mineral Light (#FFFFFF + chrome wave) and Deep Slate
  *   Dark (#000000 + graphite wave) via ThemeContext palette tokens.
  * - Strictly pointer-events: none; preserves native cursor, forms, modals,
@@ -186,11 +172,8 @@ export default function FancyFluidCursor({ className = '' }) {
     const pointer = {
       x: -200,
       y: -200,
-      smoothX: -200,
-      smoothY: -200,
       active: false,
       hoveringInteractive: false,
-      inTextField: false,
       colorPhase: 0,
     };
 
@@ -269,19 +252,7 @@ export default function FancyFluidCursor({ className = '' }) {
 
       ctx.clearRect(0, 0, width, height);
 
-      const { isDark: dark, accent, text } = themeRef.current;
-
-      if (pointer.active) {
-        const follow = clamp01(1 - Math.pow(1 - CURSOR_CONFIG.followSmoothing, dt));
-        pointer.smoothX = safeNumber(
-          pointer.smoothX + (pointer.x - pointer.smoothX) * follow,
-          pointer.x
-        );
-        pointer.smoothY = safeNumber(
-          pointer.smoothY + (pointer.y - pointer.smoothY) * follow,
-          pointer.y
-        );
-      }
+      const { isDark: dark } = themeRef.current;
 
       const wCfg = CURSOR_CONFIG.wisp;
       // 1. Update & render soft fluid smoke/ink wisps
@@ -387,46 +358,9 @@ export default function FancyFluidCursor({ className = '' }) {
         ctx.stroke();
       }
 
-      const gCfg = CURSOR_CONFIG.ring;
-      // 4. Restrained leading aura ring + soft core sheen tracking the native pointer
-      if (pointer.active && !pointer.inTextField) {
-        const hx = safeNumber(pointer.smoothX, pointer.x);
-        const hy = safeNumber(pointer.smoothY, pointer.y);
-        const ringRadius = pointer.hoveringInteractive ? gCfg.hoverRadius : gCfg.idleRadius;
-        const ringAlpha = pointer.hoveringInteractive
-          ? dark
-            ? gCfg.darkHoverAlpha
-            : gCfg.lightHoverAlpha
-          : dark
-            ? gCfg.darkIdleAlpha
-            : gCfg.lightIdleAlpha;
-        const coreColor = pointer.hoveringInteractive ? accent : text;
-        const haloRadius = Math.max(1, ringRadius * gCfg.haloScale);
-
-        ctx.beginPath();
-        ctx.arc(hx, hy, ringRadius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${coreColor.r}, ${coreColor.g}, ${coreColor.b}, ${ringAlpha})`;
-        ctx.lineWidth = pointer.hoveringInteractive ? gCfg.hoverStroke : gCfg.idleStroke;
-        ctx.stroke();
-
-        // Subtle ambient halo at the smooth pointer position
-        const halo = ctx.createRadialGradient(hx, hy, 0, hx, hy, haloRadius);
-        const haloAlpha = dark ? gCfg.darkHaloAlpha : gCfg.lightHaloAlpha;
-        halo.addColorStop(0, `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${haloAlpha})`);
-        halo.addColorStop(1, `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0)`);
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(hx, hy, haloRadius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       const hasWork = wisps.length > 0 || ripples.length > 0 || trail.length > 0;
-      const settling =
-        pointer.active &&
-        (Math.abs(pointer.x - pointer.smoothX) > 0.35 ||
-          Math.abs(pointer.y - pointer.smoothY) > 0.35);
 
-      if (!hidden && (hasWork || settling)) {
+      if (!hidden && hasWork) {
         rafId = window.requestAnimationFrame(drawFrame);
       } else {
         rafId = 0;
@@ -447,8 +381,6 @@ export default function FancyFluidCursor({ className = '' }) {
         pointer.active = true;
         pointer.x = x;
         pointer.y = y;
-        pointer.smoothX = x;
-        pointer.smoothY = y;
       }
 
       const dx = x - pointer.x;
@@ -461,7 +393,6 @@ export default function FancyFluidCursor({ className = '' }) {
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.isContentEditable);
-      pointer.inTextField = isTextInput;
       pointer.hoveringInteractive =
         target instanceof Element ? Boolean(target.closest(INTERACTIVE_SELECTOR)) : false;
 
@@ -545,7 +476,7 @@ export default function FancyFluidCursor({ className = '' }) {
       if (hidden && rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
-      } else if (!hidden && (wisps.length > 0 || ripples.length > 0 || trail.length > 0 || pointer.active)) {
+      } else if (!hidden && (wisps.length > 0 || ripples.length > 0 || trail.length > 0)) {
         ensureLoop();
       }
     };
